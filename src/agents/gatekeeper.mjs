@@ -35,7 +35,8 @@ function verificationFindings(fix, verification) {
   if (fix.status !== "succeeded") findings.push(`Tirion did not finish (${fix.status}): ${fix.summary}`);
   if (!verification.tests.passed) findings.push(`Tests failed: ${verification.tests.summary}`);
   for (const issue of verification.lint.issues) {
-    findings.push(`${issue.file}${issue.line ? `:${issue.line}` : ""} ${issue.rule}: ${issue.message}`);
+    const where = issue.line ? `${issue.file}:${issue.line}` : issue.file;
+    findings.push(`${where} ${issue.rule}: ${issue.message}`);
   }
   for (const violation of verification.scope.violations) findings.push(`Scope: ${violation}`);
   return findings;

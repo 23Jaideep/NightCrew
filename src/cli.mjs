@@ -67,7 +67,8 @@ async function run(config, nightId, values) {
   const integrations = await loadIntegrations(config);
   const shift = new NightShift({ config, integrations, nightId, deadline, log, exitWhenIdle: values["exit-when-idle"], signal: stop.signal });
   const result = await shift.run();
-  console.log(`night ${nightId}: ${result.status}${result.report ? `; report: ${result.report}` : ""}`);
+  const reportNote = result.report ? `; report: ${result.report}` : "";
+  console.log(`night ${nightId}: ${result.status}${reportNote}`);
   return result.status === "locked" ? 3 : 0;
 }
 
@@ -95,7 +96,8 @@ function status(config, nightId) {
   const lockFile = join(nightStateDir(config.stateDir, nightId), "nightshift.lock");
   console.log(JSON.stringify({ running: lockIsHeld(lockFile), ...summarize(ledger) }, null, 2));
   for (const item of ledger.items) {
-    console.log(`  ${item.status.padEnd(11)} ${item.id}  ${item.rule}  ${item.file}  attempts=${item.attempts.length}${item.pr ? `  PR #${item.pr.number}` : ""}`);
+    const prNote = item.pr ? `  PR #${item.pr.number}` : "";
+    console.log(`  ${item.status.padEnd(11)} ${item.id}  ${item.rule}  ${item.file}  attempts=${item.attempts.length}${prNote}`);
   }
   return 0;
 }

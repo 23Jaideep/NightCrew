@@ -48,7 +48,7 @@ export function createFakeIntegrations({ dir, issues = FIXTURE, tirionDelayMs = 
   const hintsFor = (files) => Object.assign({}, ...files.map((file) => hintsByFile.get(file) ?? {}));
 
   const sonar = {
-    listOpenIssues: async () => issues.map(({ fake, ...issue }) => issue),
+    listOpenIssues: async () => issues.map(withoutHints),
     getPullRequestGate: async ({ pullRequest }) =>
       update((world) => {
         const pr = world.prs.find((entry) => entry.number === pullRequest);
@@ -173,6 +173,13 @@ export function createFakeIntegrations({ dir, issues = FIXTURE, tirionDelayMs = 
   };
 
   return { kind: "fake", sonar, git, github, tirion, verifier, world: load };
+}
+
+/** A fixture issue as the real Sonar adapter would return it: without the `fake` test hints. */
+function withoutHints(issue) {
+  const copy = { ...issue };
+  delete copy.fake;
+  return copy;
 }
 
 function prByNumber(world, number) {

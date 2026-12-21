@@ -6,6 +6,10 @@ import { writeFileAtomic } from "./fs-atomic.mjs";
 const TAG = "nightshift-outcome";
 const VERSION = 1;
 
+function reasonNote(reason) {
+  return reason ? ` because ${reason}` : "";
+}
+
 /**
  * What the team remembers across nights: one episodic Omega memory record per settled work item.
  * Scout reads it to avoid issues that keep failing and to know which rules Tirion fixes well.
@@ -39,7 +43,7 @@ export class OutcomeMemory {
     const input = {
       kind: "episodic",
       scope: "global",
-      content: `${status}: ${item.rule} in ${item.file} (${item.issueKeys.length} issue(s)) on ${nightId}${reason ? ` because ${reason}` : ""}`,
+      content: `${status}: ${item.rule} in ${item.file} (${item.issueKeys.length} issue(s)) on ${nightId}${reasonNote(reason)}`,
       tags: [TAG, item.rule, status],
       importance: status === "passed" ? 0.4 : 0.7,
       metadata: { nightId, itemId: item.id, rule: item.rule, file: item.file, issueKeys: item.issueKeys, status, reason: reason ?? null }

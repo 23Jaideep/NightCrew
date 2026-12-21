@@ -121,28 +121,33 @@ export class NightShift {
 
   async #loop() {
     for (;;) {
-      if (this.stopping) return "stopped";
-      if (this.now() >= this.deadline) return "deadline";
-
-      const openRound = this.ledger.openPlanRound();
-      if (openRound) {
-        if ((await this.#finishPlanRound(openRound)) === "drained") return "stopped";
-        continue;
-      }
-      const item = this.ledger.nextItem();
-      if (item) {
-        if ((await this.#workItem(item)) === "drained") return "stopped";
-        this.#report();
-        continue;
-      }
-      if (this.#scanDue()) {
-        const planned = await this.#planRound();
-        if (planned === "drained") return "stopped";
-        if (planned > 0) continue;
-      }
-      if (this.exitWhenIdle) return "idle";
-      await this.#idle();
+      const ended = await this.#step();
+      if (ended) return ended;
     }
+  }
+
+  /** One turn of the night loop. Returns why the night ends, or undefined to keep going. */
+  async #step() {
+    if (this.stopping) return "stopped";
+    if (this.now() >= this.deadline) return "deadline";
+
+    const openRound = this.ledger.openPlanRound();
+    if (openRound) return (await this.#finishPlanRound(openRound)) === "drained" ? "stopped" : undefined;
+
+    const item = this.ledger.nextItem();
+    if (item) {
+      if ((await this.#workItem(item)) === "drained") return "stopped";
+      this.#report();
+      return undefined;
+    }
+    if (this.#scanDue()) {
+      const planned = await this.#planRound();
+      if (planned === "drained") return "stopped";
+      if (planned > 0) return undefined;
+    }
+    if (this.exitWhenIdle) return "idle";
+    await this.#idle();
+    return undefined;
   }
 
   #agentItemCount() {
@@ -215,8 +220,9 @@ export class NightShift {
   }
 
   #ledgerItem(candidate, status) {
-    const { rank, ...rest } = candidate;
-    return { ...rest, brief: candidate.brief ?? null, branch: itemBranch(this.nightId, candidate.id), status };
+    const entry = { ...candidate, brief: candidate.brief ?? null, branch: itemBranch(this.nightId, candidate.id), status };
+    delete entry.rank;
+    return entry;
   }
 
   async #workItem(item) {
