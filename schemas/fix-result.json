@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Night Shift fix result",
+  "description": "Tirion's own account of one fix attempt (tirion --output-schema @schemas/fix-result.json).",
+  "type": "object",
+  "properties": {
+    "summary": { "type": "string", "description": "What was changed and why, or why no safe change was possible." },
+    "filesChanged": { "type": "array", "items": { "type": "string" }, "description": "Repository-relative paths of the files changed." },
+    "confident": { "type": "boolean", "description": "True when the change resolves every listed issue and keeps behaviour identical." }
+  },
+  "required": ["summary", "filesChanged", "confident"],
+  "additionalProperties": false
+}
