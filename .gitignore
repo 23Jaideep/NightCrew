@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+.env
+# Runtime state (checkpoints, ledger, journals, memory, worktrees). Keep it out of git.
+state/
+state-*/
+# Run logs are evidence for the submission: commit selected nights deliberately with `git add -f runs/<night>`.
+runs/
+*.tmp
+scratch/

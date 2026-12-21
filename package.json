@@ -1,0 +1,36 @@
+{
+  "name": "nightshift-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Night Shift Sonar Fixer: Omega agents triage SonarQube Cloud issues overnight, delegate fixes to Tirion, gate them on SonarQube, checkpoint every step and resume after a crash.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "nightshift": "src/cli.mjs"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs run",
+    "tick": "node src/cli.mjs tick",
+    "report": "node src/cli.mjs report",
+    "status": "node src/cli.mjs status",
+    "demo:crash": "node scripts/demo-crash.mjs",
+    "lint": "eslint .",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "test:coverage": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"test/**/*.test.mjs\"",
+    "check": "npm run lint && npm test"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@future-agi/omega-core": "1.9.0",
+    "@future-agi/omega-memory": "1.9.0",
+    "@future-agi/omega-sdk": "1.9.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "globals": "^17.15.0"
+  }
+}

@@ -1,0 +1,9 @@
+[
+  { "key": "FAKE-1", "rule": "javascript:S1481", "severity": "MAJOR", "type": "CODE_SMELL", "message": "Remove the declaration of the unused 'total' variable.", "file": "src/cart.js", "line": 14 },
+  { "key": "FAKE-2", "rule": "javascript:S1481", "severity": "MAJOR", "type": "CODE_SMELL", "message": "Remove the declaration of the unused 'tax' variable.", "file": "src/cart.js", "line": 27 },
+  { "key": "FAKE-3", "rule": "javascript:S3776", "severity": "CRITICAL", "type": "CODE_SMELL", "message": "Refactor this function to reduce its Cognitive Complexity from 21 to the 15 allowed.", "file": "src/pricing.js", "line": 8, "fake": { "lintFailAttempts": 1 } },
+  { "key": "FAKE-4", "rule": "javascript:S1192", "severity": "MINOR", "type": "CODE_SMELL", "message": "Define a constant instead of duplicating this literal 4 times.", "file": "src/messages.js", "line": 3, "fake": { "gateFailAttempts": 1 } },
+  { "key": "FAKE-5", "rule": "javascript:S2068", "severity": "BLOCKER", "type": "VULNERABILITY", "message": "Review this potentially hard-coded password.", "file": "src/config.js", "line": 5 },
+  { "key": "FAKE-6", "rule": "javascript:S1854", "severity": "MAJOR", "type": "CODE_SMELL", "message": "Remove this useless assignment to variable 'rows'.", "file": "src/legacy/report.js", "line": 40, "fake": { "tirionFails": true } },
+  { "key": "FAKE-7", "rule": "javascript:S108", "severity": "MAJOR", "type": "CODE_SMELL", "message": "Either remove or fill this block of code.", "file": "src/utils.js", "line": 19 }
+]
