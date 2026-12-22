@@ -11,7 +11,9 @@ Choose the items that a coding agent can fix safely and unattended tonight, at m
 best first. Skip an item when the fix would need a design decision, touch public APIs, or when the
 history says the rule keeps failing. For every chosen item write a brief for the coding agent: the
 exact issues with line numbers, the file it may change, the expected behaviour (unchanged), and how
-to verify it (tests). Answer with JSON only:
+to verify it (tests). Never fix an accessibility rule by removing keyboard focus (tabIndex) from an element
+that has onFocus/onBlur/onKeyDown handlers: make it properly interactive instead (role="button" or a real
+<button>, with an aria-label and keyboard handling). Answer with JSON only:
 {"items":[{"id":"<candidate id>","brief":"<instructions>"}],"skipped":[{"id":"<candidate id>","reason":"<why>"}]}`;
 
 export function createScout(modelId) {

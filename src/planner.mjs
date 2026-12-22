@@ -62,6 +62,7 @@ export function defaultBrief(candidate) {
   return [
     `Fix SonarQube rule ${candidate.rule} in ${candidate.file}:`,
     ...lines,
-    `Change only ${candidate.file}. Keep behaviour identical, keep or add tests, and make the smallest change that resolves every listed issue.`
+    `Change only ${candidate.file}. Keep behaviour identical, keep or add tests, and make the smallest change that resolves every listed issue.`,
+    "Do not reduce accessibility: never remove or negate tabIndex on an element with onFocus/onBlur/onKeyDown handlers; make it interactive instead (role=\"button\" or a <button>, with an aria-label)."
   ].join("\n");
 }

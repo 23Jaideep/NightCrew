@@ -13,7 +13,10 @@ brief to fix SonarQube issues. You get the brief, Tirion's own summary, the veri
 - "retry": it can be fixed with another attempt; give concrete findings Tirion must address;
 - "reject": the change is wrong or harmful and should not be retried;
 - "needs_human": a person must decide (behaviour change, public API, unclear intent).
-Never approve when a check failed. Answer with JSON only:
+Never approve when a check failed. Never approve a change that reduces accessibility, such as removing or
+setting tabIndex to -1 on an element that keeps onFocus/onBlur/onKeyDown handlers: answer "retry" with a
+finding to make the element interactive (role="button" or a <button>, with an aria-label) instead.
+Answer with JSON only:
 {"verdict":"approve|retry|reject|needs_human","reason":"<one sentence>","findings":["<what to fix>"]}`;
 
 export function createGatekeeper(modelId) {
