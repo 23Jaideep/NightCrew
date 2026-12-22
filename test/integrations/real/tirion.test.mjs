@@ -78,7 +78,8 @@ test("tirion: a successful run is committed with the item trailer, and Tirion se
     assert.deepEqual(lines.map((line) => line.type), ["nightshift.tirion_started", "fake.started", "fake.finished", "nightshift.tirion_finished"]);
     const { args, prompt, sawSecret } = lines[1].data;
     assert.equal(sawSecret, false, "only TIRION_PASS_ENV variables reach Tirion");
-    assert.deepEqual(args.slice(0, 12), ["-C", repo, "--mode", "build", "--prompt", "-", "--format", "jsonl", "--output-schema", `@${DEFAULT_FIX_SCHEMA}`, "--result-file", call.transcriptFile.replace(/\.jsonl$/, ".result.json")]);
+    const stem = call.transcriptFile.replace(/\.jsonl$/, "");
+    assert.deepEqual(args.slice(0, 12), ["-C", repo, "--mode", "build", "--prompt", "-", "--format", "jsonl", "--result-file", `${stem}.result.json`, "--output-last-message", `${stem}.last-message.txt`]);
     assert.deepEqual(args.slice(12), ["--timeout", "1200", "--prompt-permission-mode", "allow-and-record"]);
     assert.match(prompt, /^Fix SonarQube rule javascript:S1481 in src\/a\.js\./);
     assert.match(prompt, /- src\/a\.js:3 javascript:S1481: still unused/);
@@ -87,6 +88,15 @@ test("tirion: a successful run is committed with the item trailer, and Tirion se
   } finally {
     delete process.env.NIGHTSHIFT_TEST_SECRET;
   }
+});
+
+test("tirion: --output-schema is passed only when a schema file is set, and its summary wins", { timeout: 60_000 }, async (t) => {
+  const { tirion, call } = setup(t, "edit", { schemaFile: DEFAULT_FIX_SCHEMA });
+  const fix = await tirion.runFix(call);
+  assert.equal(fix.status, "succeeded");
+  assert.equal(fix.summary, "Removed the unused variable.");
+  const { args } = transcript(call.transcriptFile)[1].data;
+  assert.deepEqual(args.slice(8, 10), ["--output-schema", `@${DEFAULT_FIX_SCHEMA}`]);
 });
 
 test("tirion: a run that changes nothing, or fails, leaves the worktree at its starting commit", { timeout: 60_000 }, async (t) => {

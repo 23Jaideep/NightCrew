@@ -13,6 +13,8 @@ const args = process.argv.slice(2);
 const option = (name) => args[args.indexOf(name) + 1];
 const dir = option("-C");
 const resultFile = option("--result-file");
+const lastMessageFile = args.includes("--output-last-message") ? option("--output-last-message") : undefined;
+const structured = args.includes("--output-schema");
 const mode = process.env.FAKE_TIRION_MODE ?? "edit";
 
 const chunks = [];
@@ -35,5 +37,6 @@ if (mode === "selfcommit") {
   execFileSync("git", ["-c", "user.name=Tirion", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", "commit", "--quiet", "-am", "tirion's own commit"], { cwd: dir });
 }
 const summary = mode === "nochange" ? "Nothing needed changing." : "Removed the unused variable.";
-result({ exit_code: 0, exit_classification: "success", structured_output: { summary, filesChanged: ["src/a.js"], confident: true } });
+if (lastMessageFile) writeFileSync(lastMessageFile, `${structured ? "(see structured output)" : summary}\n`);
+result({ exit_code: 0, exit_classification: "success", ...(structured ? { structured_output: { summary, filesChanged: ["src/a.js"], confident: true } } : {}) });
 emit("fake.finished", { summary });

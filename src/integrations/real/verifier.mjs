@@ -84,11 +84,13 @@ function introduced(before, after) {
  * @param {string[]} [options.npm]              How to start npm (default: `resolveNpm()`).
  * @param {string[] | null} [options.installCommand] Overrides `npm ci`; `null` skips installing.
  * @param {string[]} [options.testCommand]      Overrides `npm test`.
+ * @param {string} [options.testDir]           `TARGET_TEST_DIR`: the folder, relative to the worktree, that
+ *   install and tests run in (e.g. `frontend` in a repo whose package.json is not at the root).
  * @param {number} [options.installTimeoutSeconds] Default 900.
  * @param {number} [options.testTimeoutSeconds] Default 900.
  * @param {typeof defaultExec} [options.exec]
  */
-export function createVerifierAdapter({ npm = resolveNpm(), installCommand, testCommand, installTimeoutSeconds = 900, testTimeoutSeconds = 900, exec = defaultExec } = {}) {
+export function createVerifierAdapter({ npm = resolveNpm(), installCommand, testCommand, testDir, installTimeoutSeconds = 900, testTimeoutSeconds = 900, exec = defaultExec } = {}) {
   async function git(path, args) {
     try {
       const { stdout } = await exec("git", args, { cwd: path, env: { ...process.env, GIT_TERMINAL_PROMPT: "0" } });
@@ -111,9 +113,12 @@ export function createVerifierAdapter({ npm = resolveNpm(), installCommand, test
     }
   }
 
-  async function runTests(path) {
+  async function runTests(worktree) {
+    const path = testDir ? join(worktree, testDir) : worktree;
+    const where = testDir ? `${testDir}/` : "the worktree";
+    if (testDir && !existsSync(path)) return { passed: false, summary: `not run: TARGET_TEST_DIR ${testDir} does not exist in the worktree.` };
     const hasPackage = existsSync(join(path, "package.json"));
-    if (!testCommand && !hasPackage) return { passed: false, summary: "not run: the worktree has no package.json, so there is no test command." };
+    if (!testCommand && !hasPackage) return { passed: false, summary: `not run: ${where} has no package.json, so there is no test command.` };
     let install = installCommand;
     if (install === undefined) install = existsSync(join(path, "package-lock.json")) ? [...npm, "ci", "--no-audit", "--no-fund"] : [...npm, "install", "--no-audit", "--no-fund", "--no-package-lock"];
     if (install && hasPackage && !existsSync(join(path, "node_modules"))) {

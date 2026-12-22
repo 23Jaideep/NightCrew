@@ -29,6 +29,13 @@ test("config: defaults, overrides and validation", () => {
   assert.equal(custom.maxAttempts, 5);
   assert.deepEqual(custom.tirion.passEnv, ["A", "B"]);
   assert.equal(custom.target.repoDir, join(cwd, "repo"));
+  assert.equal(config.target.testDir, undefined);
+  assert.equal(config.tirion.outputSchema, false);
+  const more = loadConfig({ env: { TARGET_TEST_DIR: ".\\frontend\\", TIRION_OUTPUT_SCHEMA: "ON" }, cwd });
+  assert.equal(more.target.testDir, "frontend");
+  assert.equal(more.tirion.outputSchema, true);
+  for (const bad of ["../x", "C:\\x", "/x"]) assert.throws(() => loadConfig({ env: { TARGET_TEST_DIR: bad }, cwd }), /TARGET_TEST_DIR/);
+  assert.throws(() => loadConfig({ env: { TIRION_OUTPUT_SCHEMA: "maybe" }, cwd }), /TIRION_OUTPUT_SCHEMA/);
 
   assert.throws(() => loadConfig({ env: { NIGHTSHIFT_INTEGRATIONS: "live" }, cwd }), /"fake" or "real"/);
   assert.throws(() => loadConfig({ env: { NIGHT_WINDOW_END: "25:00" }, cwd }), /NIGHT_WINDOW_END/);
@@ -108,6 +115,9 @@ test("gatekeeper: no approval while a check failed", () => {
   const retry = decideVerdict('{"verdict":"retry","findings":["rename x"]}', { fix: { status: "failed", summary: "no" }, verification: passing });
   assert.deepEqual(retry.findings, ["rename x", "Tirion did not finish (failed): no"]);
   assert.equal(decideVerdict('{"verdict":"reject","reason":"wrong"}', { fix: fixed, verification: failing }).verdict, "reject");
+  const noChange = decideVerdict('{"verdict":"reject","reason":"no commit"}', { fix: { status: "failed", summary: "cli error" }, verification: failing });
+  assert.equal(noChange.verdict, "retry", "a run that made no change is retried, not rejected");
+  assert.equal(noChange.overridden, true);
 });
 
 test("json-text helpers", () => {

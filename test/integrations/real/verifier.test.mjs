@@ -53,6 +53,21 @@ function setup(files = {}, options = {}) {
   return { repo, baseSha, verify };
 }
 
+test("verifier: TARGET_TEST_DIR runs the tests in that folder, and reports a missing folder or package.json", { timeout: 60_000 }, async () => {
+  const cwdTest = [process.execPath, "-e", "process.exit(require('node:path').basename(process.cwd()) === 'frontend' ? 0 : 1)"];
+  const inside = setup({ "frontend/index.ts": "export {};\n" }, { testDir: "frontend", testCommand: cwdTest });
+  commit(inside.repo, { "src/a.js": CLEAN.replace("items.length", "items.length + 0") });
+  assert.equal((await inside.verify()).tests.passed, true);
+
+  const missing = setup({}, { testDir: "frontend" });
+  commit(missing.repo, { "src/a.js": CLEAN.replace("items.length", "items.length + 0") });
+  assert.match((await missing.verify()).tests.summary, /TARGET_TEST_DIR frontend does not exist/);
+
+  const noPackage = setup({ "frontend/index.ts": "export {};\n" }, { testDir: "frontend", testCommand: undefined });
+  commit(noPackage.repo, { "src/a.js": CLEAN.replace("items.length", "items.length + 0") });
+  assert.match((await noPackage.verify()).tests.summary, /frontend\/ has no package\.json/);
+});
+
 test("verifier: an in-scope, lint-clean change with passing tests passes", { timeout: 60_000 }, async () => {
   const { repo, verify } = setup();
   commit(repo, { "src/a.js": CLEAN.replace("items.length", "items.length + 0") });

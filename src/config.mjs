@@ -51,6 +51,7 @@ export function loadConfig({ env = process.env, cwd = process.cwd() } = {}) {
       repoDir: text(env.TARGET_REPO_DIR) ? resolve(cwd, env.TARGET_REPO_DIR) : undefined,
       slug: text(env.TARGET_REPO_SLUG),
       baseBranch: text(env.TARGET_BASE_BRANCH) ?? "main",
+      testDir: relativeDir(env.TARGET_TEST_DIR, "TARGET_TEST_DIR"),
       worktreesDir: resolve(cwd, text(env.TARGET_WORKTREES_DIR) ?? resolve(stateDir, "worktrees"))
     }),
     sonar: Object.freeze({
@@ -61,7 +62,8 @@ export function loadConfig({ env = process.env, cwd = process.cwd() } = {}) {
     tirion: Object.freeze({
       bin: text(env.TIRION_BIN) ?? "tirion",
       timeoutSeconds: positiveInt(env, "TIRION_TIMEOUT_SECONDS", DEFAULTS.tirionTimeoutSeconds),
-      passEnv: list(env.TIRION_PASS_ENV)
+      passEnv: list(env.TIRION_PASS_ENV),
+      outputSchema: onOff(env.TIRION_OUTPUT_SCHEMA, "TIRION_OUTPUT_SCHEMA")
     })
   });
 }
@@ -69,6 +71,25 @@ export function loadConfig({ env = process.env, cwd = process.cwd() } = {}) {
 function text(value) {
   const trimmed = value?.trim();
   return trimmed || undefined;
+}
+
+/** `on`/`true`/`1` or `off`/`false`/`0` (default off). */
+function onOff(value, name) {
+  const raw = text(value)?.toLowerCase();
+  if (raw === undefined || ["off", "false", "0"].includes(raw)) return false;
+  if (["on", "true", "1"].includes(raw)) return true;
+  throw new TypeError(`${name} must be on or off, not "${value}".`);
+}
+
+/** A folder inside the repository, `/`-separated; refuses absolute paths and `..`. */
+function relativeDir(value, name) {
+  const given = text(value)?.replaceAll("\\", "/");
+  if (given === undefined) return undefined;
+  const parts = given.split("/").filter((part) => part && part !== ".");
+  if (given.startsWith("/") || /^[a-z]:/i.test(given) || parts.includes("..")) {
+    throw new TypeError(`${name} must be a folder inside the target repository, not "${value}".`);
+  }
+  return parts.length > 0 ? parts.join("/") : undefined;
 }
 
 function list(value) {

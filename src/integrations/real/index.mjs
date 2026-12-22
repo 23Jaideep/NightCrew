@@ -19,7 +19,7 @@ import process from "node:process";
 import { createGitAdapter, defaultExec } from "./git.mjs";
 import { createGithubAdapter } from "./github.mjs";
 import { createSonarAdapter } from "./sonar.mjs";
-import { createTirionAdapter } from "./tirion.mjs";
+import { DEFAULT_FIX_SCHEMA, createTirionAdapter } from "./tirion.mjs";
 import { createVerifierAdapter } from "./verifier.mjs";
 
 /** The value `.env.example` ships with, which is not a real repository. */
@@ -89,9 +89,10 @@ export async function createRealIntegrations(config, env = process.env, { fetch 
     bin: config.tirion.bin,
     timeoutSeconds: config.tirion.timeoutSeconds,
     passEnv: config.tirion.passEnv,
+    schemaFile: config.tirion.outputSchema ? DEFAULT_FIX_SCHEMA : null,
     exec
   });
-  const verifier = createVerifierAdapter({ exec });
+  const verifier = createVerifierAdapter({ exec, testDir: config.target.testDir });
 
   return {
     kind: "real",

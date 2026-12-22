@@ -61,5 +61,8 @@ export function decideVerdict(text, { fix, verification }) {
   if (answer.verdict === "approve" && !checksPassed) {
     return { verdict: "retry", reason: `Approval overridden: a check failed. ${reason}`.trim(), findings: [...mechanical, ...findings], overridden: true };
   }
+  if (answer.verdict === "reject" && fix.status !== "succeeded") {
+    return { verdict: "retry", reason: `Rejection overridden: Tirion made no change to judge. ${reason}`.trim(), findings: [...mechanical, ...findings], overridden: true };
+  }
   return { verdict: answer.verdict, reason, findings: answer.verdict === "retry" ? [...findings, ...mechanical] : findings, overridden: false };
 }

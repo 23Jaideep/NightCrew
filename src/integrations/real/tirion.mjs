@@ -7,8 +7,10 @@
  * One `runFix` call:
  * 1. sweeps sessions a crashed process left `running` (once per process, fixed `supervisorId`);
  * 2. throws away uncommitted leftovers of a killed run in the worktree, so Tirion starts clean;
- * 3. runs `tirion -C <worktree> --mode build --prompt - --format jsonl --output-schema @schemas/fix-result.json
- *    --result-file <file> --timeout <s> --prompt-permission-mode allow-and-record`, the prompt on stdin,
+ * 3. runs `tirion -C <worktree> --mode build --prompt - --format jsonl --result-file <file>
+ *    --output-last-message <file> --timeout <s> --prompt-permission-mode allow-and-record` (plus
+ *    `--output-schema @schemas/fix-result.json` when TIRION_OUTPUT_SCHEMA=on: a Claude plan route
+ *    refuses it), the prompt on stdin,
  *    streaming the jsonl transcript to `transcriptFile`;
  * 4. on success commits everything Tirion changed with `Nightshift-Item: <trailer>` (the verifier's
  *    scope check catches files outside the brief); on any other outcome it puts the worktree back to
@@ -75,8 +77,13 @@ function runStatus(session, result) {
   return "failed";
 }
 
-function summaryOf(session, result, status) {
-  const own = text(result?.structured_output?.summary);
+/** Tirion's final answer (`--output-last-message`), or undefined when it wrote none. */
+function readLastMessage(file) {
+  return existsSync(file) ? text(readFileSync(file, "utf8")) || undefined : undefined;
+}
+
+function summaryOf(session, result, status, lastMessage) {
+  const own = text(result?.structured_output?.summary) || (status === "succeeded" ? lastMessage : undefined);
   if (own) return clip(own, MAX_SUMMARY_CHARS);
   const reason = text(result?.error) || text(result?.structured_output_error) || text(result?.outcome?.reason) || text(session.error) || text(session.result?.stderr);
   return clip(reason || `Tirion ${status}.`, MAX_SUMMARY_CHARS);
@@ -90,7 +97,7 @@ function summaryOf(session, result, status) {
  * @param {number} [options.timeoutSeconds]    `TIRION_TIMEOUT_SECONDS`, default 1200.
  * @param {number} [options.graceSeconds]      Extra time before the supervisor kills a Tirion that ignored its own timeout.
  * @param {string[]} [options.passEnv]         `TIRION_PASS_ENV`: the only host variables Tirion gets, besides PATH/HOME/temp.
- * @param {string} [options.schemaFile]        Default `schemas/fix-result.json`.
+ * @param {string | null} [options.schemaFile] Passed as `--output-schema` when set (e.g. `DEFAULT_FIX_SCHEMA`); default none.
  * @param {{ name: string, email: string }} [options.author] Identity of the fix commits.
  * @param {typeof defaultExec} [options.exec]  Runs git.
  */
@@ -101,12 +108,12 @@ export function createTirionAdapter({
   timeoutSeconds = 1200,
   graceSeconds = 60,
   passEnv = [],
-  schemaFile = DEFAULT_FIX_SCHEMA,
+  schemaFile = null,
   author = BOT,
   exec = defaultExec
 } = {}) {
   if (!sessionsFile) throw new TypeError("The tirion adapter needs a sessions file (state/subagent-sessions.json).");
-  if (!existsSync(schemaFile)) throw new TypeError(`The Tirion output schema is missing: ${schemaFile}.`);
+  if (schemaFile && !existsSync(schemaFile)) throw new TypeError(`The Tirion output schema is missing: ${schemaFile}.`);
   const timeoutMs = (timeoutSeconds + graceSeconds) * 1000;
   const secretEnv = [...new Set([...(process.platform === "win32" ? WINDOWS_BASE_ENV : []), ...passEnv])];
   const identity = ["-c", `user.name=${author.name}`, "-c", `user.email=${author.email}`, "-c", "commit.gpgsign=false"];
@@ -151,15 +158,16 @@ export function createTirionAdapter({
     return { sha: await head(path), files };
   }
 
-  async function runTirion({ itemId, attempt, path, trailer, prompt, transcriptFile, resultFile }) {
+  async function runTirion({ itemId, attempt, path, trailer, prompt, transcriptFile, resultFile, lastMessageFile }) {
     const args = [
       ...binArgs,
       "-C", path,
       "--mode", "build",
       "--prompt", "-",
       "--format", "jsonl",
-      "--output-schema", `@${schemaFile}`,
+      ...(schemaFile ? ["--output-schema", `@${schemaFile}`] : []),
       "--result-file", resultFile,
+      "--output-last-message", lastMessageFile,
       "--timeout", String(timeoutSeconds),
       "--prompt-permission-mode", "allow-and-record"
     ];
@@ -190,14 +198,16 @@ export function createTirionAdapter({
       await discardLeftovers(path);
       const before = await head(path);
       const resultFile = `${transcriptFile.replace(/\.jsonl$/, "")}.result.json`;
+      const lastMessageFile = `${transcriptFile.replace(/\.jsonl$/, "")}.last-message.txt`;
       mkdirSync(dirname(transcriptFile), { recursive: true });
       rmSync(resultFile, { force: true });
+      rmSync(lastMessageFile, { force: true });
       appendLine(transcriptFile, JSON.stringify({ type: "nightshift.tirion_started", itemId, attempt, at: new Date().toISOString() }));
 
-      const session = await runTirion({ itemId, attempt, path, trailer, prompt: fixPrompt({ brief, findings, allowedFiles }), transcriptFile, resultFile });
+      const session = await runTirion({ itemId, attempt, path, trailer, prompt: fixPrompt({ brief, findings, allowedFiles }), transcriptFile, resultFile, lastMessageFile });
       const result = readResult(resultFile);
       const status = runStatus(session, result);
-      const summary = summaryOf(session, result, status);
+      const summary = summaryOf(session, result, status, readLastMessage(lastMessageFile));
       const outcome = { status, summary, filesChanged: [], exitCode: session.result?.exitCode ?? -1, transcriptFile };
       appendLine(transcriptFile, JSON.stringify({ type: "nightshift.tirion_finished", itemId, attempt, status, exitCode: outcome.exitCode, at: new Date().toISOString() }));
 
