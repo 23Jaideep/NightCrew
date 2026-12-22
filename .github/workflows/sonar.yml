@@ -25,6 +25,8 @@ jobs:
     name: Lint, test with coverage, SonarQube Cloud scan
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Check out (full history, so SonarQube can see blame and new code)
         uses: actions/checkout@v7
