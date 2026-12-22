@@ -1,0 +1,55 @@
+# Lint, tests with coverage, and the SonarQube Cloud scan of this repository, on main and on pull requests.
+#
+# One-time setup (see the report for details):
+# - SonarQube Cloud: import the repository, turn OFF "Automatic Analysis" (CI-based analysis replaces it),
+#   and replace the two placeholders in sonar-project.properties.
+# - GitHub: Settings -> Secrets and variables -> Actions -> New repository secret SONAR_TOKEN.
+name: SonarQube Cloud
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sonar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-and-scan:
+    name: Lint, test with coverage, SonarQube Cloud scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out (full history, so SonarQube can see blame and new code)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js 22 (package.json engines needs >= 22.18)
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint (eslint + eslint-plugin-sonarjs)
+        run: npm run lint
+
+      # The test:coverage script writes coverage/lcov.info but does not create the folder.
+      - name: Tests with coverage
+        run: |
+          mkdir -p coverage
+          npm run test:coverage
+
+      - name: SonarQube Cloud scan
+        uses: SonarSource/sonarqube-scan-action@v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
