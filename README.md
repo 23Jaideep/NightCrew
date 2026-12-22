@@ -64,7 +64,7 @@ You can also pull the plug by hand: `npm start`, kill it any way you like (`Ctrl
 | Command | What it does |
 | --- | --- |
 | `npm start` (`nightshift run`) | Works tonight's night until `NIGHT_WINDOW_END`, resuming from disk if it was interrupted. Options: `--night <id>`, `--hours <n>`, `--exit-when-idle`, `--quiet`. `Ctrl+C` stops cleanly after the current step; pressing it again exits at once. |
-| `npm run tick` (`nightshift tick`) | For a scheduler every 15 minutes: starts `run` in the background unless tonight's process is alive. A process that died is restarted, and the restart resumes. |
+| `npm run tick` (`nightshift tick`) | Starts `run` in the background unless tonight's process is alive. A process that died is restarted, and the restart resumes. Schedule it through `scripts/scheduler/tick.mjs` (see [Scheduling the night](#scheduling-the-night)), not on its own. |
 | `npm run status` | Tonight's summary and every item's status. |
 | `npm run report` | Rewrites `runs/<night>/morning-report.md` and `.json`. |
 | `npm run demo:crash` | The pull-the-plug demo above. |
@@ -82,11 +82,92 @@ therefore belong to the same night, and the second resumes the first rather than
    `SONAR_ORGANIZATION`, `SONAR_PROJECT_KEY`, `SONAR_TOKEN`, `GITHUB_TOKEN` (`contents:write` and
    `pull-requests:write` on the target only), `TIRION_BIN`, `TIRION_PASS_ENV`, and a real
    `OMEGA_MODEL` such as `openai:gpt-4o-mini` with that vendor's key.
-3. Schedule `npm run tick` every 15 minutes across the night window (scripts in `scripts/scheduler/`).
+3. Schedule a tick every 15 minutes across the night window: see [Scheduling the night](#scheduling-the-night).
 
 The real adapters live in `src/integrations/real/` (being built; see [docs/YASH.md](docs/YASH.md)).
 At startup the loader checks that every adapter method exists, so a missing one fails immediately
 rather than in the middle of the night.
+
+## Scheduling the night
+
+The scheduler runs `scripts/scheduler/tick.mjs` every few minutes. Each tick:
+
+1. changes to the repository folder, so the right `.env`, `state/` and `runs/` are used whatever
+   folder the scheduler starts it in;
+2. does nothing unless the current local time is inside the night window, from `--start` to
+   `NIGHT_WINDOW_END` (from `.env`);
+3. loads the settings and the integrations first, so a bad setting or a missing token is reported
+   instead of lost;
+4. runs `nightshift tick`, which starts tonight's `run` or, if that process died, restarts it so it
+   resumes from disk.
+
+Every tick writes one line to `scheduler.log` in `NIGHTSHIFT_RUNS_DIR` (`runs/` by default). Exit codes: `0` ticked, or nothing to do
+(outside the window, or tonight's run is alive); `1` the settings, integrations or tick failed;
+`2` bad arguments or an invalid window.
+
+### 1. Generate the commands
+
+```bash
+node scripts/scheduler/install.mjs --start 22:00
+```
+
+This **installs nothing**. It prints the night window, the exact command each tick runs (this
+machine's Node.js and this repository's path), where the tick log goes, and the commands to install,
+check, run and remove the task. Options:
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--start <HH:MM>` | `22:00` | Start of the night window. It ends at `NIGHT_WINDOW_END`. |
+| `--every <minutes>` | `15` | Minutes between ticks: 5, 6, 10, 12, 15, 20, 30 or 60. |
+| `--platform <windows\|cron>` | this machine's | Windows Task Scheduler or a crontab entry. |
+| `--name <task name>` | `NightCrew tick` | The Windows task name. |
+
+The window can cross midnight (22:00 to 07:00), but it can't be empty or contain 12:00, because a new
+night id starts at noon. The script refuses such a window with exit code 2.
+
+It also prints a `Note:` line when `NIGHTSHIFT_INTEGRATIONS` is still `fake`, or when `state/`,
+`runs/` or the worktrees are inside OneDrive. OneDrive would sync every checkpoint and lock
+heartbeat, so point `NIGHTSHIFT_STATE_DIR`, `NIGHTSHIFT_RUNS_DIR` and `TARGET_WORKTREES_DIR` at a
+folder outside it before a real night.
+
+### 2. Install the task (Windows)
+
+Open PowerShell **as the user the nights should run as** and paste the five lines the script
+printed, ending with `Register-ScheduledTask`. The task they create:
+
+- starts daily at `--start` and repeats every `--every` minutes until `NIGHT_WINDOW_END`;
+- runs a missed tick as soon as it can, if the computer was off or asleep at the scheduled time;
+- keeps running on battery;
+- skips a tick while the previous one is still running, and stops any tick after 10 minutes.
+  `tick` only starts the night's run in the background, so it finishes in seconds.
+
+It runs only while that user is logged on (Task Scheduler's default for `Register-ScheduledTask`).
+For an unattended night, stay logged on and turn off sleep.
+
+The task's repetition length is fixed when you register it. If you change `--start`, `--every` or
+`NIGHT_WINDOW_END`, remove the task and register the new commands.
+
+### 3. Check, run and remove it
+
+With the default name:
+
+```powershell
+Get-ScheduledTaskInfo -TaskName 'NightCrew tick'               # last and next run, last result
+Start-ScheduledTask -TaskName 'NightCrew tick'                 # run one tick now
+Unregister-ScheduledTask -TaskName 'NightCrew tick' -Confirm:$false   # remove it
+Get-Content runs/scheduler.log -Tail 20                        # what the ticks did
+```
+
+A tick run by hand outside the window only logs `scheduler.outside_window` and exits 0. To try a
+tick during the day, start the window at noon and let the run stop when its queue is empty:
+`node scripts/scheduler/tick.mjs --start 12:00 --exit-when-idle`, then `npm run status`.
+
+### Linux and macOS (cron)
+
+`node scripts/scheduler/install.mjs --start 22:00 --platform cron` prints a marker comment and a
+crontab line. Add both with `crontab -e`, check them with `crontab -l`, and remove them by deleting
+both lines with `crontab -e`. The crontab line fires in every hour the window touches, and the tick
+drops the times outside the window. cron uses the system time zone.
 
 ## Where things are saved
 
