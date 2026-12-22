@@ -12,14 +12,20 @@ service, the text says so.
 >   local repositories, and Tirion is replaced by `test/integrations/real/fake-tirion.mjs`.
 > - **None of them has been run against the real SonarQube Cloud, GitHub or Tirion yet.** The
 >   repository holds no evidence of a real end-to-end run (no committed `runs/<night>` logs).
-> - The CI workflow `.github/workflows/sonar.yml` exists; whether it has passed on GitHub Actions
->   cannot be seen from the repository. Check the repository's Actions tab.
+> - The CI workflow `.github/workflows/sonar.yml` runs on GitHub Actions. Runs #1–#4 failed before the
+>   SonarQube Cloud configuration landed; runs **#5–#8 succeeded** (PR #4, its merge into `main`, PR #5
+>   and its merge). On 2026-12-22 the quality gate of `main` (analysis of commit `3021a5f`) was **OK**.
+>   This is CI for NightCrew itself, not a run of the adapters. Check the repository's Actions tab and
+>   the SonarQube Cloud dashboard for the current state.
+> - SonarQube Cloud reports **9 open HIGH-impact vulnerabilities** on `main`; see
+>   [section K](#k-open-security-issues-in-sonarqube-cloud).
 
 Contents: [A. Architecture](#a-architecture-overview) · [B. SonarQube Cloud](#b-sonarqube-cloud-integration) ·
 [C. Git](#c-git-integration) · [D. GitHub](#d-github-integration) · [E. Tirion](#e-tirion-integration) ·
 [F. Verifier](#f-verifier-integration) · [G. Configuration](#g-configuration-and-environment-variables) ·
 [H. Local setup](#h-local-setup-and-execution) · [I. CI](#i-ci-and-the-sonarqube-cloud-workflow) ·
-[J. Scheduler](#j-scheduler-integration) · [Known gaps](#known-gaps-and-unverified-behaviour)
+[J. Scheduler](#j-scheduler-integration) · [K. Open security issues](#k-open-security-issues-in-sonarqube-cloud) ·
+[Known gaps](#known-gaps-and-unverified-behaviour)
 
 ## A. Architecture overview
 
@@ -73,13 +79,13 @@ checkpointed, so a restart after a crash resumes at the step that was in flight.
 
 | Step | Adapter calls | Notes |
 | --- | --- | --- |
-| `prepare_worktree` | `git.prepareWorktree` | Branch `nightshift/<night>/<itemId>`. Retried up to 3 times (2 s backoff, doubling). |
+| `prepare_worktree` | `git.prepareWorktree` | Branch `nightshift/<night>/<itemId>`. Up to 3 attempts (2 s backoff, doubling). |
 | `fix` | `git.findItemCommit`, then `tirion.runFix` | If a commit with this attempt's trailer already exists (a crash after Tirion committed), it is reused and Tirion does not run again. |
 | `verify` | `verifier.verify`, `git.diff` | Builds Gatekeeper's review packet. |
 | `review`, `verdict` | none (Gatekeeper agent) | A deterministic rule turns any `approve` into `retry` while a check failed. |
-| `publish` | `git.push`, `github.findPullRequest`, `github.openDraftPullRequest` | Only after `approve`. An open PR for the branch is reused. Retried up to 3 times. |
-| `sonar_gate` | `sonar.getPullRequestGate`, polled | Every `SONAR_GATE_POLL_SECONDS` until `SONAR_GATE_TIMEOUT_MINUTES`. Retried up to 3 times. |
-| `finalize` | `github.markReadyForReview`, `github.addLabels`, `github.comment` | Only when the gate passed. Label `nightshift:gate-passed`. Retried up to 3 times. |
+| `publish` | `git.push`, `github.findPullRequest`, `github.openDraftPullRequest` | Only after `approve`. An open PR for the branch is reused. Up to 3 attempts. |
+| `sonar_gate` | `sonar.getPullRequestGate`, polled | Every `SONAR_GATE_POLL_SECONDS` until `SONAR_GATE_TIMEOUT_MINUTES`. Up to 3 attempts. |
+| `finalize` | `github.markReadyForReview`, `github.addLabels`, `github.comment` | Only when the gate passed. Label `nightshift:gate-passed`. Up to 3 attempts. |
 | after the item settles | `git.removeWorktree` | The branch and its PR stay. |
 
 The night loop (`src/orchestrator.mjs`) decides what happens next: another attempt (up to
@@ -95,10 +101,18 @@ pull request's quality gate (whether a fix may be marked ready for review).
 
 **Two different SonarQube projects.** Do not mix them up:
 
-- The **target project**, the code the agents fix overnight. The adapter reads it through
-  `SONAR_ORGANIZATION`, `SONAR_PROJECT_KEY` and `SONAR_TOKEN` in `.env`.
 - **This repository** (`nightshift-agent`), analysed by CI. Its keys live in `sonar-project.properties`
   (`sonar.organization=23jaideep`, `sonar.projectKey=23Jaideep_NightCrew`). See [section I](#i-ci-and-the-sonarqube-cloud-workflow).
+  **This is currently the only SonarQube Cloud project connected.**
+- The **target project**, the code the agents fix overnight. The adapter reads it through
+  `SONAR_ORGANIZATION`, `SONAR_PROJECT_KEY` and `SONAR_TOKEN` in `.env`. **No target repository has been
+  selected or connected yet.**
+
+NightCrew is not a useful target for itself: on 2026-12-22 all of its open issues were
+`VULNERABILITY`-type security issues ([section K](#k-open-security-issues-in-sonarqube-cloud)), and the
+planner (`src/planner.mjs`) hands those to a human instead of Tirion, so a night would have nothing to fix.
+A separate JS/TS repository with tests and open code smells still needs to be chosen, connected to
+SonarQube Cloud with pull-request analysis, and set in `.env`.
 
 **Authentication.** Every request sends `Authorization: Bearer <SONAR_TOKEN>`. The token is only
 ever used in that header: results and error messages never contain it (a test checks this). Errors
@@ -149,12 +163,19 @@ attempt, as in "SonarQube quality gate: new_coverage is 72.0 (threshold 80)."
 - Its own CI analyses every pull request. NightCrew does not run the target's Sonar scan.
 - A token that can browse the project, in `SONAR_TOKEN`.
 
-> **Unverified:** the field names come from SonarQube Cloud's published example responses
-> (`https://sonarcloud.io/api/webservices/response_example?controller=…`), not from a live call.
-> In particular, if the target's CI analyses GitHub's temporary *merge* commit instead of the PR head,
-> `commit.sha` would never equal the head and every gate would stay `pending` until the timeout. Check
-> this on the first real PR. If it happens, have the target's workflow check out
-> `${{ github.event.pull_request.head.sha }}`.
+> **What has and has not been checked:** the field names were taken from SonarQube Cloud's published
+> example responses (`https://sonarcloud.io/api/webservices/response_example?controller=…`). On
+> 2026-12-22, read-only public calls to NightCrew's own project returned the same fields the adapter
+> reads (`pullRequests[].commit.sha`, `projectStatus.status`, `conditions[].metricKey`/`actualValue`/
+> `errorThreshold`, `issues[].impacts`). The adapter itself has **not** been run against SonarQube Cloud.
+>
+> The stale-gate check depends on SonarQube recording the PR's **head** commit. NightCrew's own PR
+> analyses did: PR #4 was recorded at `62a9ac0` and PR #5 at `f3727aa`, the head commits of those PRs,
+> with the workflow in `.github/workflows/sonar.yml` (default `actions/checkout` ref). A target
+> repository using the same workflow should behave the same way, but this is unverified until the
+> first real target PR. If a target's analysis records GitHub's temporary *merge* commit instead,
+> `commit.sha` never equals the head and every gate stays `pending` until the timeout; then have the
+> target's workflow check out `${{ github.event.pull_request.head.sha }}`.
 
 ## C. Git integration
 
@@ -192,8 +213,8 @@ only for `push`, never on the command line. Do not put a token in the target's `
 output, which ends up in NightCrew's error messages, can show the URL.
 
 **Errors.** A failed git command becomes `git <command> failed (exit N): <git's stderr>`.
-`prepareWorktree` runs with 3 retries in the workflow; the other calls fail the attempt, which the night
-loop then retries or settles.
+`prepareWorktree` gets up to 3 attempts in the workflow; the other calls fail the attempt, which the
+night loop then retries or settles.
 
 ## D. GitHub integration
 
@@ -519,8 +540,9 @@ relative to the repository root (`src/...`), so they match the analysed files.
 1. GitHub → the repository → **Actions** → workflow **SonarQube Cloud** → the failed run → job
    **Lint, test with coverage, SonarQube Cloud scan** → expand the red step.
 2. Lint or test failures: reproduce locally with `npm ci`, `npm run lint` and `npm run test:coverage`
-   (see [section H](#h-local-setup-and-execution)). CI runs on Linux; the suite has only been run on
-   Windows so far.
+   (see [section H](#h-local-setup-and-execution)). CI runs on Linux (`ubuntu-latest`); the suite has
+   passed there in runs #5–#8 (the scan step only runs after lint and `test:coverage` succeed), as well
+   as locally on Windows.
 3. Scan failures: check that the `SONAR_TOKEN` secret exists, that the keys in
    `sonar-project.properties` match the project, and that Automatic Analysis is off.
 4. A failed quality gate is shown on the project's SonarQube Cloud dashboard, with the failing
@@ -619,15 +641,52 @@ folders are inside OneDrive.
   `TIRION_BIN` to an absolute path.
 - There is no `npm run` alias for these scripts.
 
+## K. Open security issues in SonarQube Cloud
+
+On 2026-12-22, SonarQube Cloud's analysis of `main` (commit `3021a5f`) listed **9 open
+vulnerabilities, all with HIGH security impact**, and 0 bugs, 0 code smells and 0 security hotspots.
+They are SonarQube's findings; this document does not assess whether each one is exploitable.
+
+| Rule | File and line | SonarQube's message |
+| --- | --- | --- |
+| `jssecurity:S8707` | `scripts/demo-crash.mjs:25` | Path Traversal via faulty LLM-supplied CLI arguments |
+| `jssecurity:S8707` | `scripts/demo-crash.mjs:62` | Path Traversal via faulty LLM-supplied CLI arguments |
+| `jssecurity:S8707` | `scripts/demo-crash.mjs:75` | Path Traversal via faulty LLM-supplied CLI arguments |
+| `jssecurity:S8707` | `scripts/demo-crash.mjs:76` | Path Traversal via faulty LLM-supplied CLI arguments |
+| `jssecurity:S8707` | `scripts/demo-crash.mjs:101` | Path Traversal via faulty LLM-supplied CLI arguments |
+| `jssecurity:S8689` | `src/cli.mjs:78` | Sensitive Data Disclosure via logs |
+| `jssecurity:S8705` | `src/cli.mjs:84` | Command Argument Injection via faulty LLM-supplied CLI arguments |
+| `jssecurity:S8689` | `src/cli.mjs:97` | Sensitive Data Disclosure via logs |
+| `jssecurity:S8689` | `src/cli.mjs:111` | Sensitive Data Disclosure via logs |
+
+**Why the quality gate still passes.** The gate's conditions apply to *new code*, counted from the
+previous version (2026-12-22 10:20 UTC). These lines are older, so they do not fail the gate. A later
+change to them would make them new code, and the gate's security-rating condition would then fail.
+
+**Ownership.** Both files are Jai's (`docs/WORK_SPLIT.md`): `src/cli.mjs` and `scripts/demo-crash.mjs`.
+They have not been changed for this document. The options are to fix the code, or to review each issue
+in SonarQube Cloud and record it as accepted or a false positive with a reason; the latter needs
+administrator rights on the SonarQube Cloud project.
+
+**Re-checking.** The project is public, so the current list can be read without a token:
+
+```text
+https://sonarcloud.io/api/issues/search?componentKeys=23Jaideep_NightCrew&branch=main&resolved=false
+```
+
+NightCrew would not fix these itself even if pointed at its own repository: the planner sends every
+`VULNERABILITY` to a human.
+
 ## Known gaps and unverified behaviour
 
 | Area | Status |
 | --- | --- |
 | Real SonarQube Cloud, GitHub, Tirion | Not run. Offline tests only. |
 | A whole night on real integrations | Not run; the night tests use the fake integrations. |
-| Target repository | Not chosen or connected in this repository. |
-| CI on GitHub Actions | Configured; results not visible from the repository. |
-| Stale-gate check | Tested with simulated responses; depends on the target's CI analysing the PR head commit. |
+| Target repository | Not chosen or connected. NightCrew itself is currently the only SonarQube Cloud project. |
+| CI on GitHub Actions | Passing: runs #5–#8 succeeded (runs #1–#4 failed before the SonarQube Cloud configuration landed). Gate on `main` OK on 2026-12-22. |
+| Open security issues | 9 HIGH-impact vulnerabilities in Jai's files; see [section K](#k-open-security-issues-in-sonarqube-cloud). |
+| Stale-gate check | Tested with simulated responses. NightCrew's own PR analyses recorded the PR head commits, which the check needs; unverified on a target repository. |
 | GitHub Enterprise | Not configurable (the API address is fixed in `real/index.mjs`). |
 | Duplicate-comment check | Looks at the first 100 comments of a PR only. |
 | Orphaned Tirion after a hard kill on Windows | Not handled. |
