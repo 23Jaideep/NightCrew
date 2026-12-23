@@ -21,7 +21,7 @@
     "test:coverage": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"test/**/*.test.mjs\"",
     "check": "npm run lint && npm test"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "dependencies": {
     "@future-agi/omega-core": "1.9.0",
     "@future-agi/omega-memory": "1.9.0",
