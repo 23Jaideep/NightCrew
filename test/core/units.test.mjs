@@ -9,7 +9,8 @@ import { assertIntegrations, itemBranch, itemTrailerValue } from "../../src/cont
 import { clip, dataBlock, extractJsonObject, readDataBlock } from "../../src/json-text.mjs";
 import { acquireLock, lockIsHeld, readLock } from "../../src/lock.mjs";
 import { assertNightId, nightDeadline, nightIdFor } from "../../src/night.mjs";
-import { defaultBrief, groupIssues } from "../../src/planner.mjs";
+import { defaultBrief, fixGuidance, groupIssues } from "../../src/planner.mjs";
+import { diffGuards } from "../../src/guards.mjs";
 import { renderMorningReport, summarize } from "../../src/report.mjs";
 import { tempDir } from "./fixtures.mjs";
 
@@ -73,6 +74,9 @@ test("planner: one rule in one file, at most 5 issues, security to humans, worst
   assert.equal(groupIssues(issues)[2].id, items[2].id, "ids are stable");
   assert.ok(!groupIssues(issues, { exclude: new Set(["A1", "A2"]) }).some((item) => item.file === "a.js"));
   assert.match(defaultBrief(items[2]), /Change only a\.js/);
+  assert.match(defaultBrief(items[2]), /- Remove the unused declaration/, "rule-specific guidance");
+  assert.match(fixGuidance("typescript:S6845"), /keep tabIndex=\{0\}/);
+  assert.doesNotMatch(fixGuidance("javascript:S9999"), /tabIndex=\{0\}, give/);
 });
 
 test("scout: the plan is checked against the candidates it was shown", () => {
@@ -90,9 +94,23 @@ test("scout: the plan is checked against the candidates it was shown", () => {
   const plan = parseScoutPlan(JSON.stringify(answer), candidates, 2);
   assert.equal(plan.fallback, false);
   assert.deepEqual(plan.items.map((item) => item.id), [ids[1], ids[0]]);
-  assert.equal(plan.items[0].brief, "fix b");
+  assert.match(plan.items[0].brief, /^fix b\n\nRules for this fix:\n- Remove the unused declaration[^\n]*\n- Never silence/, "Scout's brief always gets the fix rules");
   assert.match(plan.items[1].brief, /Fix SonarQube rule/);
   assert.deepEqual(plan.skipped, [{ id: ids[2], reason: "risky" }]);
+});
+
+test("guards: fixes that silence a rule are caught from the diff", () => {
+  const patch = (file, ...lines) => `--- a/${file}\n+++ b/${file}\n@@ -1 +1 @@\n${lines.join("\n")}`;
+  assert.deepEqual(diffGuards(patch("a.tsx", "-  tabIndex={0}", "+  role=\"button\"", "+  tabIndex={0}")).findings, []);
+  assert.match(diffGuards(patch("a.tsx", "-  tabIndex={0}")).findings[0], /keyboard focus .* was removed/);
+  assert.match(diffGuards(patch("a.tsx", "-  tabIndex={0}", "+  tabIndex={-1}")).findings.join(), /tabIndex=-1/);
+  assert.match(diffGuards(patch("a.ts", "+// eslint-disable-next-line sonarjs/x")).findings[0], /suppresses/);
+
+  const root = tempDir();
+  writeFileSync(join(root, "b.tsx"), "<div role=\"button\" tabIndex={0} />\n");
+  writeFileSync(join(root, "c.tsx"), "<div role=\"button\" onKeyDown={k} />\n");
+  assert.match(diffGuards(patch("b.tsx", "+  role=\"button\""), { root }).findings[0], /nothing handles activation/);
+  assert.equal(diffGuards(patch("c.tsx", "+  role=\"button\""), { root }).passed, true);
 });
 
 test("gatekeeper: no approval while a check failed", () => {
@@ -115,6 +133,10 @@ test("gatekeeper: no approval while a check failed", () => {
   const retry = decideVerdict('{"verdict":"retry","findings":["rename x"]}', { fix: { status: "failed", summary: "no" }, verification: passing });
   assert.deepEqual(retry.findings, ["rename x", "Tirion did not finish (failed): no"]);
   assert.equal(decideVerdict('{"verdict":"reject","reason":"wrong"}', { fix: fixed, verification: failing }).verdict, "reject");
+  const guarded = { ...passing, passed: false, guards: { passed: false, findings: ["a.tsx: keyboard focus removed"] } };
+  const blocked = decideVerdict('{"verdict":"approve"}', { fix: fixed, verification: guarded });
+  assert.equal(blocked.verdict, "retry");
+  assert.deepEqual(blocked.findings, ["Guard: a.tsx: keyboard focus removed"]);
   const noChange = decideVerdict('{"verdict":"reject","reason":"no commit"}', { fix: { status: "failed", summary: "cli error" }, verification: failing });
   assert.equal(noChange.verdict, "retry", "a run that made no change is retried, not rejected");
   assert.equal(noChange.overridden, true);

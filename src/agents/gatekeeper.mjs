@@ -13,7 +13,8 @@ brief to fix SonarQube issues. You get the brief, Tirion's own summary, the veri
 - "retry": it can be fixed with another attempt; give concrete findings Tirion must address;
 - "reject": the change is wrong or harmful and should not be retried;
 - "needs_human": a person must decide (behaviour change, public API, unclear intent).
-Never approve when a check failed. Never approve a change that reduces accessibility, such as removing or
+The CHECKS line was produced by running the checks and is authoritative: never claim a check did not run
+when it says PASSED, and never approve when one says FAILED. Never approve a change that reduces accessibility, such as removing or
 setting tabIndex to -1 on an element that keeps onFocus/onBlur/onKeyDown handlers: answer "retry" with a
 finding to make the element interactive (role="button" or a <button>, with an aria-label) instead.
 Answer with JSON only:
@@ -30,7 +31,19 @@ export function reviewPacket({ brief, fix, verification, diff }) {
     verification,
     diff: { files: diff.files, linesChanged: diff.linesChanged }
   };
-  return `Review this change.\n\nBRIEF\n${brief}\n\n${dataBlock(data)}\n\nPATCH\n${clip(diff.patch, MAX_PATCH_CHARS)}`;
+  return `Review this change.\n\nCHECKS: ${checksLine(fix, verification)}\n\nBRIEF\n${brief}\n\n${dataBlock(data)}\n\nPATCH\n${clip(diff.patch, MAX_PATCH_CHARS)}`;
+}
+
+/** One line a small model cannot misread: every check and its result. */
+function checksLine(fix, verification) {
+  const mark = (passed) => (passed ? "PASSED" : "FAILED");
+  return [
+    `Tirion ${fix.status === "succeeded" ? "SUCCEEDED" : "FAILED"}`,
+    `tests ${mark(verification.tests.passed)}`,
+    `lint ${mark(verification.lint.passed)} (${verification.lint.issues.length} new issue(s))`,
+    `scope ${mark(verification.scope.passed)}`,
+    `fix-quality guards ${mark(verification.guards?.passed ?? true)}`
+  ].join(" | ");
 }
 
 function verificationFindings(fix, verification) {
@@ -42,6 +55,7 @@ function verificationFindings(fix, verification) {
     findings.push(`${where} ${issue.rule}: ${issue.message}`);
   }
   for (const violation of verification.scope.violations) findings.push(`Scope: ${violation}`);
+  for (const finding of verification.guards?.findings ?? []) findings.push(`Guard: ${finding}`);
   return findings;
 }
 

@@ -3,6 +3,7 @@ import { tool } from "@future-agi/omega-sdk";
 import { join } from "node:path";
 import { decideVerdict, reviewPacket } from "../agents/gatekeeper.mjs";
 import { GATE_PASSED_LABEL, itemTrailerValue } from "../contracts.mjs";
+import { diffGuards } from "../guards.mjs";
 
 export const ITEM_WORKFLOW_ID = "nightshift-item";
 
@@ -54,8 +55,10 @@ export function createItemTools({ integrations, transcriptsDir, gate, sleep = de
     annotations: { readOnly: true, idempotent: true },
     inputSchema: objectSchema({ path: STRING, baseSha: STRING, allowedFiles: STRINGS, maxDiffLines: INTEGER, brief: STRING, fix: OBJECT }),
     execute: async ({ path, baseSha, allowedFiles, maxDiffLines, brief, fix }) => {
-      const verification = await verifier.verify({ path, baseSha, allowedFiles, maxDiffLines });
+      const checked = await verifier.verify({ path, baseSha, allowedFiles, maxDiffLines });
       const diff = await git.diff({ path, baseSha });
+      const guards = diffGuards(diff.patch, { root: path });
+      const verification = { ...checked, guards, passed: checked.passed && guards.passed };
       return { verification, diff: { files: diff.files, linesChanged: diff.linesChanged }, packet: reviewPacket({ brief, fix, verification, diff }) };
     }
   });

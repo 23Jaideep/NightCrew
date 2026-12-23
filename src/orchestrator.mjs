@@ -280,7 +280,7 @@ export class NightShift {
         verdict,
         reason,
         fix: outcome.fix && { status: outcome.fix.status, commitSha: outcome.fix.commitSha ?? null, summary: outcome.fix.summary, reused: Boolean(outcome.fix.reused) },
-        verification: outcome.verification && { passed: outcome.verification.passed, tests: outcome.verification.tests.summary, lintIssues: outcome.verification.lint.issues.length, scopeViolations: outcome.verification.scope.violations },
+        verification: outcome.verification && { passed: outcome.verification.passed, tests: outcome.verification.tests.summary, lintIssues: outcome.verification.lint.issues.length, scopeViolations: outcome.verification.scope.violations, guardFindings: outcome.verification.guards?.findings ?? [] },
         pr: pr ? { number: pr.number, url: pr.url } : null,
         gate: gate ? { status: gate.status, timedOut: Boolean(gate.timedOut), conditions: gate.conditions, url: gate.url ?? null } : null,
         nextFindings

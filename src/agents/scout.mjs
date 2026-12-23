@@ -1,6 +1,6 @@
 import { agent } from "@future-agi/omega-sdk";
 import { dataBlock, extractJsonObject } from "../json-text.mjs";
-import { defaultBrief } from "../planner.mjs";
+import { defaultBrief, withGuidance } from "../planner.mjs";
 
 export const SCOUT_ID = "scout";
 
@@ -48,7 +48,7 @@ export function parseScoutPlan(text, candidates, limit) {
     const candidate = byId.get(entry?.id);
     if (!candidate || chosen.has(candidate.id) || items.length >= limit) continue;
     chosen.add(candidate.id);
-    const brief = typeof entry.brief === "string" && entry.brief.trim() ? entry.brief.trim() : defaultBrief(candidate);
+    const brief = typeof entry.brief === "string" && entry.brief.trim() ? withGuidance(entry.brief, candidate) : defaultBrief(candidate);
     items.push({ ...candidate, brief });
   }
   const skipped = (Array.isArray(answer.skipped) ? answer.skipped : [])

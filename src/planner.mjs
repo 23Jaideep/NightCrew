@@ -56,13 +56,42 @@ export function groupIssues(issues, { exclude = new Set() } = {}) {
   return items.toSorted((a, b) => b.rank - a.rank || a.file.localeCompare(b.file) || a.rule.localeCompare(b.rule));
 }
 
+/** How to fix a rule properly, by rule number (the part after `language:`). */
+const RULE_GUIDANCE = {
+  S6845: "An element with focus or key handlers must stay focusable: keep tabIndex={0}, give it an interactive role (role=\"button\" or a real <button>) and handle Enter and Space in onKeyDown.",
+  S6848: "Give the element an interactive role and keyboard handling (Enter and Space in onKeyDown) that matches its pointer behaviour.",
+  S5852: "Replace the backtracking regular expression with a linear check (a string loop, or a pattern without nested or adjacent repeats); behaviour must stay identical.",
+  S8786: "Replace the backtracking regular expression with a linear check (a string loop, or a pattern without nested or adjacent repeats); behaviour must stay identical.",
+  S1481: "Remove the unused declaration, but keep any call in it that has side effects.",
+  S1854: "Remove the useless assignment, but keep any call in it that has side effects.",
+  S3776: "Lower the complexity with early returns or well-named helper functions; do not change behaviour.",
+  S1192: "Introduce one named constant for the repeated literal and use it everywhere."
+};
+
+const ALWAYS = [
+  "Never silence the rule: no eslint-disable, NOSONAR, @ts-ignore or @ts-expect-error.",
+  "Never reduce accessibility: do not remove tabIndex={0} or set tabIndex={-1} on an element with focus or key handlers.",
+  "Run the project's type check and tests before you finish, and fix what they report."
+];
+
+/** The rules every brief ends with: the rule's own fix pattern, then the ones that always apply. */
+export function fixGuidance(rule) {
+  const hint = RULE_GUIDANCE[String(rule).split(":").pop()];
+  return ["Rules for this fix:", ...(hint ? [hint] : []), ...ALWAYS].join("\n- ");
+}
+
+/** Appends `fixGuidance` to a brief, so Scout's own wording cannot drop it. */
+export function withGuidance(brief, candidate) {
+  return `${brief.trim()}\n\n${fixGuidance(candidate.rule)}`;
+}
+
 /** A brief that names the issues exactly, used when Scout's own answer cannot be used. */
 export function defaultBrief(candidate) {
   const lines = candidate.issues.map((issue) => `- line ${issue.line ?? "?"}: ${issue.message} (${issue.key})`);
-  return [
+  const brief = [
     `Fix SonarQube rule ${candidate.rule} in ${candidate.file}:`,
     ...lines,
-    `Change only ${candidate.file}. Keep behaviour identical, keep or add tests, and make the smallest change that resolves every listed issue.`,
-    "Do not reduce accessibility: never remove or negate tabIndex on an element with onFocus/onBlur/onKeyDown handlers; make it interactive instead (role=\"button\" or a <button>, with an aria-label)."
+    `Change only ${candidate.file}. Keep behaviour identical, keep or add tests, and make the smallest change that resolves every listed issue.`
   ].join("\n");
+  return withGuidance(brief, candidate);
 }
