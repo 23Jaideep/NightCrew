@@ -1,0 +1,17 @@
+```json
+{
+  "file": "frontend/src/components/ForecastChart.tsx",
+  "line": 91,
+  "status": "already_done",
+  "change": "tabIndex is -1 on line 91; it was changed from 0 to -1 in commit f09adaa (\"fix(nightshift): item-b37de905ad attempt 1\"), so the worktree has no uncommitted edits.",
+  "edits_this_turn": false,
+  "checks": {
+    "tsc_noEmit": "exit 0",
+    "vitest_run": "66 passed, 0 failed, 5 files"
+  },
+  "assumptions": [
+    "The prior push failure (403 from 23Jaideep/clearAir) is outside this change; I did not push, commit, or switch branches.",
+    "The committed change is the intended fix, so no further edit was made."
+  ]
+}
+```

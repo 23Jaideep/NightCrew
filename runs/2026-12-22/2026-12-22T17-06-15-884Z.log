@@ -1,0 +1,152 @@
+2026-12-22T17:06:17.401Z night.started {"night":"2026-12-22","pid":24532,"deadline":"2026-12-23T01:30:00.000Z","model":"ollama:qwen2.5-coder:7b","integrations":"real","previousLock":null}
+2026-12-22T17:06:18.209Z plan.scanned {"openIssues":5,"excluded":0,"candidates":5,"humanOnly":0,"budgetLeft":3}
+2026-12-22T17:06:18.249Z workflow.started {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0"}
+2026-12-22T17:06:18.250Z workflow.superstep.started {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0","superstep":0}
+2026-12-22T17:06:18.253Z workflow.step.started {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0","node":"input","superstep":0}
+2026-12-22T17:06:18.257Z workflow.step.finished {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0","node":"input","superstep":0,"attempt":1,"status":"succeeded"}
+2026-12-22T17:06:18.261Z workflow.checkpointed {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0","superstep":0,"phase":"after_superstep","next":["scout"]}
+2026-12-22T17:06:18.266Z workflow.superstep.started {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0","superstep":1}
+2026-12-22T17:06:18.267Z workflow.step.started {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0","node":"scout","superstep":1}
+2026-12-22T17:07:54.987Z workflow.step.finished {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0","node":"scout","superstep":1,"attempt":1,"status":"succeeded"}
+2026-12-22T17:07:54.991Z workflow.checkpointed {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0","superstep":1,"phase":"after_superstep","next":["parse_plan"]}
+2026-12-22T17:07:54.995Z workflow.superstep.started {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0","superstep":2}
+2026-12-22T17:07:54.996Z workflow.step.started {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0","node":"parse_plan","superstep":2}
+2026-12-22T17:07:55.030Z workflow.step.finished {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0","node":"parse_plan","superstep":2,"attempt":1,"status":"succeeded","ok":true}
+2026-12-22T17:07:55.032Z workflow.checkpointed {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0","superstep":2,"phase":"after_superstep","next":["final"]}
+2026-12-22T17:07:55.036Z workflow.superstep.started {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0","superstep":3}
+2026-12-22T17:07:55.037Z workflow.step.started {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0","node":"final","superstep":3}
+2026-12-22T17:07:55.039Z workflow.step.finished {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0","node":"final","superstep":3,"attempt":1,"status":"succeeded"}
+2026-12-22T17:07:55.041Z workflow.checkpointed {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0","superstep":3,"phase":"after_superstep","next":[]}
+2026-12-22T17:07:55.048Z workflow.checkpointed {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0","superstep":3,"phase":"finished","next":[]}
+2026-12-22T17:07:55.052Z workflow.finished {"key":"plan-r1","run":"workflow_run_d2a669b9-4b48-4beb-a4a0-3101a544c4c0"}
+2026-12-22T17:07:55.056Z plan.done {"round":1,"planned":["item-0ebe6242ff","item-b37de905ad","item-f3ddc7453c"],"humanOnly":[],"skipped":[{"id":"item-aca3fd7911","reason":"The fix would require a design decision and involves non-native interactive elements."},{"id":"item-9b30c10e39","reason":"The history shows that this rule keeps failing."}],"scoutFallback":false}
+2026-12-22T17:07:55.061Z item.attempt_started {"item":"item-0ebe6242ff","attempt":1,"rule":"typescript:S6845","file":"frontend/src/components/ComparisonChart.tsx","findings":[]}
+2026-12-22T17:07:55.065Z workflow.started {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06"}
+2026-12-22T17:07:55.066Z workflow.superstep.started {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","superstep":0}
+2026-12-22T17:07:55.067Z workflow.step.started {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","node":"input","superstep":0}
+2026-12-22T17:07:55.068Z workflow.step.finished {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","node":"input","superstep":0,"attempt":1,"status":"succeeded"}
+2026-12-22T17:07:55.069Z workflow.checkpointed {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","superstep":0,"phase":"after_superstep","next":["prepare_worktree"]}
+2026-12-22T17:07:55.073Z workflow.superstep.started {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","superstep":1}
+2026-12-22T17:07:55.074Z workflow.step.started {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","node":"prepare_worktree","superstep":1}
+2026-12-22T17:07:55.779Z workflow.step.finished {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","node":"prepare_worktree","superstep":1,"attempt":1,"status":"succeeded","ok":true}
+2026-12-22T17:07:55.780Z workflow.checkpointed {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","superstep":1,"phase":"after_superstep","next":["fix"]}
+2026-12-22T17:07:55.783Z workflow.superstep.started {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","superstep":2}
+2026-12-22T17:07:55.784Z workflow.step.started {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","node":"fix","superstep":2}
+2026-12-22T17:09:50.099Z workflow.step.finished {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","node":"fix","superstep":2,"attempt":1,"status":"succeeded","ok":true}
+2026-12-22T17:09:50.100Z workflow.checkpointed {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","superstep":2,"phase":"after_superstep","next":["verify"]}
+2026-12-22T17:09:50.103Z workflow.superstep.started {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","superstep":3}
+2026-12-22T17:09:50.104Z workflow.step.started {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","node":"verify","superstep":3}
+2026-12-22T17:09:50.573Z workflow.step.finished {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","node":"verify","superstep":3,"attempt":1,"status":"succeeded","ok":true}
+2026-12-22T17:09:50.574Z workflow.checkpointed {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","superstep":3,"phase":"after_superstep","next":["review"]}
+2026-12-22T17:09:50.577Z workflow.superstep.started {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","superstep":4}
+2026-12-22T17:09:50.577Z workflow.step.started {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","node":"review","superstep":4}
+2026-12-22T17:10:08.683Z workflow.step.finished {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","node":"review","superstep":4,"attempt":1,"status":"succeeded"}
+2026-12-22T17:10:08.684Z workflow.checkpointed {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","superstep":4,"phase":"after_superstep","next":["verdict"]}
+2026-12-22T17:10:08.687Z workflow.superstep.started {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","superstep":5}
+2026-12-22T17:10:08.687Z workflow.step.started {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","node":"verdict","superstep":5}
+2026-12-22T17:10:08.701Z workflow.step.finished {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","node":"verdict","superstep":5,"attempt":1,"status":"succeeded","ok":true}
+2026-12-22T17:10:08.702Z workflow.checkpointed {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","superstep":5,"phase":"after_superstep","next":["final"]}
+2026-12-22T17:10:08.705Z workflow.superstep.started {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","superstep":6}
+2026-12-22T17:10:08.706Z workflow.step.started {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","node":"final","superstep":6}
+2026-12-22T17:10:08.708Z workflow.step.finished {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","node":"final","superstep":6,"attempt":1,"status":"succeeded"}
+2026-12-22T17:10:08.710Z workflow.checkpointed {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","superstep":6,"phase":"after_superstep","next":[]}
+2026-12-22T17:10:08.713Z workflow.checkpointed {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06","superstep":6,"phase":"finished","next":[]}
+2026-12-22T17:10:08.717Z workflow.finished {"key":"item-0ebe6242ff-a1","run":"workflow_run_e4523c6d-6ba0-41f7-ad0d-b81840118e06"}
+2026-12-22T17:10:08.719Z item.attempt_done {"item":"item-0ebe6242ff","attempt":1,"verdict":"retry","gate":null,"pr":null}
+2026-12-22T17:10:08.720Z item.retry {"item":"item-0ebe6242ff","after":1,"reason":"Rejection overridden: Tirion made no change to judge. No changes were made to the code."}
+2026-12-22T17:10:08.726Z item.attempt_started {"item":"item-0ebe6242ff","attempt":2,"rule":"typescript:S6845","file":"frontend/src/components/ComparisonChart.tsx","findings":["Tirion did not finish (failed): recovery_exhausted","Tests failed: not run: there is no commit on the branch.","Scope: There is no commit on the branch.","No code changes were submitted."]}
+2026-12-22T17:10:08.728Z workflow.started {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752"}
+2026-12-22T17:10:08.729Z workflow.superstep.started {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","superstep":0}
+2026-12-22T17:10:08.730Z workflow.step.started {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","node":"input","superstep":0}
+2026-12-22T17:10:08.731Z workflow.step.finished {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","node":"input","superstep":0,"attempt":1,"status":"succeeded"}
+2026-12-22T17:10:08.732Z workflow.checkpointed {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","superstep":0,"phase":"after_superstep","next":["prepare_worktree"]}
+2026-12-22T17:10:08.735Z workflow.superstep.started {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","superstep":1}
+2026-12-22T17:10:08.735Z workflow.step.started {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","node":"prepare_worktree","superstep":1}
+2026-12-22T17:10:09.075Z workflow.step.finished {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","node":"prepare_worktree","superstep":1,"attempt":1,"status":"succeeded","ok":true}
+2026-12-22T17:10:09.076Z workflow.checkpointed {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","superstep":1,"phase":"after_superstep","next":["fix"]}
+2026-12-22T17:10:09.078Z workflow.superstep.started {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","superstep":2}
+2026-12-22T17:10:09.079Z workflow.step.started {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","node":"fix","superstep":2}
+2026-12-22T17:11:06.826Z workflow.step.finished {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","node":"fix","superstep":2,"attempt":1,"status":"succeeded","ok":true}
+2026-12-22T17:11:06.827Z workflow.checkpointed {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","superstep":2,"phase":"after_superstep","next":["verify"]}
+2026-12-22T17:11:06.830Z workflow.superstep.started {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","superstep":3}
+2026-12-22T17:11:06.831Z workflow.step.started {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","node":"verify","superstep":3}
+2026-12-22T17:11:12.450Z workflow.step.finished {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","node":"verify","superstep":3,"attempt":1,"status":"succeeded","ok":true}
+2026-12-22T17:11:12.452Z workflow.checkpointed {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","superstep":3,"phase":"after_superstep","next":["review"]}
+2026-12-22T17:11:12.454Z workflow.superstep.started {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","superstep":4}
+2026-12-22T17:11:12.454Z workflow.step.started {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","node":"review","superstep":4}
+2026-12-22T17:12:19.153Z workflow.step.finished {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","node":"review","superstep":4,"attempt":1,"status":"succeeded"}
+2026-12-22T17:12:19.155Z workflow.checkpointed {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","superstep":4,"phase":"after_superstep","next":["verdict"]}
+2026-12-22T17:12:19.158Z workflow.superstep.started {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","superstep":5}
+2026-12-22T17:12:19.158Z workflow.step.started {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","node":"verdict","superstep":5}
+2026-12-22T17:12:19.175Z workflow.step.finished {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","node":"verdict","superstep":5,"attempt":1,"status":"succeeded","ok":true}
+2026-12-22T17:12:19.176Z workflow.checkpointed {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","superstep":5,"phase":"after_superstep","next":["publish"]}
+2026-12-22T17:12:19.178Z workflow.superstep.started {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","superstep":6}
+2026-12-22T17:12:19.179Z workflow.step.started {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","node":"publish","superstep":6}
+2026-12-22T17:12:20.105Z workflow.step.retrying {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","node":"publish","superstep":6,"attempt":1,"error":"git push failed (exit 128): remote: Permission to 23Jaideep/clearAir.git denied to 23Jaideep.\nfatal: unable to access 'https://github.com/23Jaideep/clearAir/': The requested URL returned error: 403"}
+2026-12-22T17:12:21.594Z workflow.step.retrying {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","node":"publish","superstep":6,"attempt":2,"error":"git push failed (exit 128): remote: Permission to 23Jaideep/clearAir.git denied to 23Jaideep.\nfatal: unable to access 'https://github.com/23Jaideep/clearAir/': The requested URL returned error: 403"}
+2026-12-22T17:12:22.443Z workflow.step.failed {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","node":"publish","superstep":6,"attempt":3,"error":"git push failed (exit 128): remote: Permission to 23Jaideep/clearAir.git denied to 23Jaideep.\nfatal: unable to access 'https://github.com/23Jaideep/clearAir/': The requested URL returned error: 403","status":"failed"}
+2026-12-22T17:12:22.445Z workflow.checkpointed {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","node":"publish","superstep":6,"phase":"failed","next":[]}
+2026-12-22T17:12:22.452Z workflow.failed {"key":"item-0ebe6242ff-a2","run":"workflow_run_5edceb62-e1de-44fb-9ec2-2ac042de2752","error":"git push failed (exit 128): remote: Permission to 23Jaideep/clearAir.git denied to 23Jaideep.\nfatal: unable to access 'https://github.com/23Jaideep/clearAir/': The requested URL returned error: 403"}
+2026-12-22T17:12:22.456Z item.attempt_error {"item":"item-0ebe6242ff","attempt":2,"error":"publish: git push failed (exit 128): remote: Permission to 23Jaideep/clearAir.git denied to 23Jaideep.\nfatal: unable to access 'https://github.com/23Jaideep/clearAir/': The requested URL returned error: 403"}
+2026-12-22T17:12:22.459Z item.settled {"item":"item-0ebe6242ff","status":"failed","reason":"Attempt 2 stopped with an error: publish: git push failed (exit 128): remote: Permission to 23Jaideep/clearAir.git denied to 23Jaideep.\nfatal: unable to access 'https://github.com/23Jaideep/clearAir/': The requested URL returned error: 403 (gave up after 2 attempts)","pr":null}
+2026-12-22T17:12:24.261Z item.attempt_started {"item":"item-b37de905ad","attempt":1,"rule":"typescript:S6845","file":"frontend/src/components/ForecastChart.tsx","findings":[]}
+2026-12-22T17:12:24.265Z workflow.started {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a"}
+2026-12-22T17:12:24.265Z workflow.superstep.started {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","superstep":0}
+2026-12-22T17:12:24.266Z workflow.step.started {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","node":"input","superstep":0}
+2026-12-22T17:12:24.267Z workflow.step.finished {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","node":"input","superstep":0,"attempt":1,"status":"succeeded"}
+2026-12-22T17:12:24.267Z workflow.checkpointed {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","superstep":0,"phase":"after_superstep","next":["prepare_worktree"]}
+2026-12-22T17:12:24.271Z workflow.superstep.started {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","superstep":1}
+2026-12-22T17:12:24.272Z workflow.step.started {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","node":"prepare_worktree","superstep":1}
+2026-12-22T17:12:24.913Z workflow.step.finished {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","node":"prepare_worktree","superstep":1,"attempt":1,"status":"succeeded","ok":true}
+2026-12-22T17:12:24.914Z workflow.checkpointed {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","superstep":1,"phase":"after_superstep","next":["fix"]}
+2026-12-22T17:12:24.916Z workflow.superstep.started {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","superstep":2}
+2026-12-22T17:12:24.917Z workflow.step.started {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","node":"fix","superstep":2}
+2026-12-22T17:14:02.906Z workflow.step.finished {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","node":"fix","superstep":2,"attempt":1,"status":"succeeded","ok":true}
+2026-12-22T17:14:02.907Z workflow.checkpointed {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","superstep":2,"phase":"after_superstep","next":["verify"]}
+2026-12-22T17:14:02.910Z workflow.superstep.started {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","superstep":3}
+2026-12-22T17:14:02.910Z workflow.step.started {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","node":"verify","superstep":3}
+2026-12-22T17:14:08.212Z workflow.step.finished {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","node":"verify","superstep":3,"attempt":1,"status":"succeeded","ok":true}
+2026-12-22T17:14:08.213Z workflow.checkpointed {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","superstep":3,"phase":"after_superstep","next":["review"]}
+2026-12-22T17:14:08.216Z workflow.superstep.started {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","superstep":4}
+2026-12-22T17:14:08.216Z workflow.step.started {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","node":"review","superstep":4}
+2026-12-22T17:15:22.661Z workflow.step.finished {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","node":"review","superstep":4,"attempt":1,"status":"succeeded"}
+2026-12-22T17:15:22.663Z workflow.checkpointed {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","superstep":4,"phase":"after_superstep","next":["verdict"]}
+2026-12-22T17:15:22.668Z workflow.superstep.started {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","superstep":5}
+2026-12-22T17:15:22.669Z workflow.step.started {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","node":"verdict","superstep":5}
+2026-12-22T17:15:22.691Z workflow.step.finished {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","node":"verdict","superstep":5,"attempt":1,"status":"succeeded","ok":true}
+2026-12-22T17:15:22.693Z workflow.checkpointed {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","superstep":5,"phase":"after_superstep","next":["publish"]}
+2026-12-22T17:15:22.697Z workflow.superstep.started {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","superstep":6}
+2026-12-22T17:15:22.697Z workflow.step.started {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","node":"publish","superstep":6}
+2026-12-22T17:15:23.584Z workflow.step.retrying {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","node":"publish","superstep":6,"attempt":1,"error":"git push failed (exit 128): remote: Permission to 23Jaideep/clearAir.git denied to 23Jaideep.\nfatal: unable to access 'https://github.com/23Jaideep/clearAir/': The requested URL returned error: 403"}
+2026-12-22T17:15:25.484Z workflow.step.retrying {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","node":"publish","superstep":6,"attempt":2,"error":"git push failed (exit 128): remote: Permission to 23Jaideep/clearAir.git denied to 23Jaideep.\nfatal: unable to access 'https://github.com/23Jaideep/clearAir/': The requested URL returned error: 403"}
+2026-12-22T17:15:29.425Z workflow.step.failed {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","node":"publish","superstep":6,"attempt":3,"error":"git push failed (exit 128): remote: Permission to 23Jaideep/clearAir.git denied to 23Jaideep.\nfatal: unable to access 'https://github.com/23Jaideep/clearAir/': The requested URL returned error: 403","status":"failed"}
+2026-12-22T17:15:29.426Z workflow.checkpointed {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","node":"publish","superstep":6,"phase":"failed","next":[]}
+2026-12-22T17:15:29.434Z workflow.failed {"key":"item-b37de905ad-a1","run":"workflow_run_5424a63a-a21e-4e31-b073-7ee806b7742a","error":"git push failed (exit 128): remote: Permission to 23Jaideep/clearAir.git denied to 23Jaideep.\nfatal: unable to access 'https://github.com/23Jaideep/clearAir/': The requested URL returned error: 403"}
+2026-12-22T17:15:29.437Z item.attempt_error {"item":"item-b37de905ad","attempt":1,"error":"publish: git push failed (exit 128): remote: Permission to 23Jaideep/clearAir.git denied to 23Jaideep.\nfatal: unable to access 'https://github.com/23Jaideep/clearAir/': The requested URL returned error: 403"}
+2026-12-22T17:15:29.438Z item.retry {"item":"item-b37de905ad","after":1,"reason":"Attempt 1 stopped with an error: publish: git push failed (exit 128): remote: Permission to 23Jaideep/clearAir.git denied to 23Jaideep.\nfatal: unable to access 'https://github.com/23Jaideep/clearAir/': The requested URL returned error: 403"}
+2026-12-22T17:15:29.445Z item.attempt_started {"item":"item-b37de905ad","attempt":2,"rule":"typescript:S6845","file":"frontend/src/components/ForecastChart.tsx","findings":["The previous attempt stopped with an error: publish: git push failed (exit 128): remote: Permission to 23Jaideep/clearAir.git denied to 23Jaideep.\nfatal: unable to access 'https://github.com/23Jaideep/clearAir/': The requested URL returned error: 403"]}
+2026-12-22T17:15:29.450Z workflow.started {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa"}
+2026-12-22T17:15:29.451Z workflow.superstep.started {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","superstep":0}
+2026-12-22T17:15:29.452Z workflow.step.started {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","node":"input","superstep":0}
+2026-12-22T17:15:29.454Z workflow.step.finished {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","node":"input","superstep":0,"attempt":1,"status":"succeeded"}
+2026-12-22T17:15:29.454Z workflow.checkpointed {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","superstep":0,"phase":"after_superstep","next":["prepare_worktree"]}
+2026-12-22T17:15:29.458Z workflow.superstep.started {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","superstep":1}
+2026-12-22T17:15:29.460Z workflow.step.started {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","node":"prepare_worktree","superstep":1}
+2026-12-22T17:15:29.934Z workflow.step.finished {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","node":"prepare_worktree","superstep":1,"attempt":1,"status":"succeeded","ok":true}
+2026-12-22T17:15:29.935Z workflow.checkpointed {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","superstep":1,"phase":"after_superstep","next":["fix"]}
+2026-12-22T17:15:29.938Z workflow.superstep.started {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","superstep":2}
+2026-12-22T17:15:29.939Z workflow.step.started {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","node":"fix","superstep":2}
+2026-12-22T17:16:38.395Z workflow.step.finished {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","node":"fix","superstep":2,"attempt":1,"status":"succeeded","ok":true}
+2026-12-22T17:16:38.396Z workflow.checkpointed {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","superstep":2,"phase":"after_superstep","next":["verify"]}
+2026-12-22T17:16:38.400Z workflow.superstep.started {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","superstep":3}
+2026-12-22T17:16:38.401Z workflow.step.started {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","node":"verify","superstep":3}
+2026-12-22T17:16:45.803Z workflow.step.finished {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","node":"verify","superstep":3,"attempt":1,"status":"succeeded","ok":true}
+2026-12-22T17:16:45.806Z workflow.checkpointed {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","superstep":3,"phase":"after_superstep","next":["review"]}
+2026-12-22T17:16:45.809Z workflow.superstep.started {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","superstep":4}
+2026-12-22T17:16:45.809Z workflow.step.started {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","node":"review","superstep":4}
+2026-12-22T17:17:15.343Z night.stop_requested {"signal":"SIGINT","note":"finishing the current step; send it again to exit at once"}
+2026-12-22T17:17:57.318Z workflow.step.finished {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","node":"review","superstep":4,"attempt":1,"status":"succeeded"}
+2026-12-22T17:17:57.320Z workflow.checkpointed {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","superstep":4,"phase":"after_superstep","next":["verdict"]}
+2026-12-22T17:17:57.325Z workflow.waiting {"key":"item-b37de905ad-a2","run":"workflow_run_3f66ca72-09ca-4aa1-af73-2c2041c670aa","superstep":4,"phase":"after_superstep","next":["verdict"]}
+2026-12-22T17:17:57.325Z item.drained {"item":"item-b37de905ad","attempt":2}
+2026-12-22T17:17:57.332Z night.stopped {"night":"2026-12-22","reason":"stopped"}

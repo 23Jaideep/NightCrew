@@ -1,0 +1,447 @@
+{
+  "summary": {
+    "nightId": "2026-12-22",
+    "firstStart": "2026-12-22T17:25:00.384Z",
+    "lastUpdate": "2026-12-23T05:21:14.586Z",
+    "items": 5,
+    "attempts": 6,
+    "passed": 3,
+    "needsHuman": 2,
+    "failed": 0,
+    "rejected": 0,
+    "pending": 0,
+    "processStarts": 4,
+    "resumes": 3,
+    "crashesRecovered": 1
+  },
+  "items": [
+    {
+      "status": "passed",
+      "id": "item-0ebe6242ff",
+      "file": "frontend/src/components/ComparisonChart.tsx",
+      "rule": "typescript:S6845",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "humanOnly": false,
+      "issueKeys": [
+        "AaKekl4LEsOMldj6z_xu"
+      ],
+      "issues": [
+        {
+          "key": "AaKekl4LEsOMldj6z_xu",
+          "line": 55,
+          "message": "`tabIndex` should only be declared on interactive elements.",
+          "severity": "MAJOR"
+        }
+      ],
+      "brief": "Fix the `tabIndex` issue on line 55 of `frontend/src/components/ComparisonChart.tsx`. The change should only affect this single file. The expected behavior is that the `tabIndex` attribute is removed from non-interactive elements. To verify, run the tests in the `frontend/src/components/ComparisonChart.test.tsx` file.",
+      "branch": "nightshift/2026-12-22/item-0ebe6242ff",
+      "planRound": 1,
+      "attempts": [
+        {
+          "n": 1,
+          "status": "done",
+          "startedAt": "2026-12-22T17:26:26.722Z",
+          "findings": [],
+          "worktreePath": "C:\\nightshift\\worktrees\\item-0ebe6242ff",
+          "verdict": "retry",
+          "reason": "The verification did not run the tests or check the linting for the changed file.",
+          "fix": {
+            "status": "succeeded",
+            "commitSha": "9a6df1e2695720ef870c95b47ef540527896a4ce",
+            "summary": "```json\n{\n  \"status\": \"partial\",\n  \"files_changed\": [\"frontend/src/components/ComparisonChart.tsx\"],\n  \"summary\": \"I removed `tabIndex={-1}` from the `role=\\\"listitem\\\"` row div on line 55 of ComparisonChart.tsx. It was the only change. The tests were not run.\",\n  \"verification\": {\n    \"tests_run\": false,\n    \"details\": [\n      \"frontend/src/components/ComparisonChart.test.tsx does not exist, so there were no tests to run.\",\n      \"frontend/node_modules is missing. The sandbox closed the network for `npm ci` and nobody could be asked to allow it in this run. It also failed with a PowerShell 'AuthorizationManager check failed' error. So I could not run `vitest run` or `tsc --noEmit` either.\"\n    ]\n  },\n  \"assumptions\": [\n    \"I kept the row's `onFocus` and `onBlur` handlers. They still fire when a focusable element inside the row gets focus, because React focus events bubble.\",\n    \"Without `tabIndex`, clicking a row no longer moves focus to it. The highlight on hover still works through the pointer enter and leave handlers.\"\n  ]\n}\n```",
+            "reused": false
+          },
+          "verification": {
+            "passed": true,
+            "tests": "> clearair-frontend@0.1.0 test\n> vitest run\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.2 \u001b[39m\u001b[90mC:/nightshift/worktrees/item-0ebe6242ff/frontend\u001b[39m\n\n \u001b[32m✓\u001b[39m src/finderTime.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 7\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/format.test.ts \u001b[2m(\u001b[22m\u001b[2m17 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 87\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/components/StationHistory.test.tsx \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 543\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/components/GroundFinder.test.tsx \u001b[2m(\u001b[22m\u001b[2m16 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 987\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/App.test.tsx \u001b[2m(\u001b[22m\u001b[2m18 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1520\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m66 passed\u001b[39m\u001b[22m\u001b[90m (66)\u001b[39m\n\u001b[2m   Start at \u001b[22m 22:57:20\n\u001b[2m   Duration \u001b[22m 4.21s\u001b[2m (environment 64%, tests 23%, import 8%, transform 5%, worker 1%)\u001b[22m",
+            "lintIssues": 0,
+            "scopeViolations": []
+          },
+          "pr": null,
+          "gate": null,
+          "nextFindings": [
+            "Tests were not run, and the file was not linted."
+          ],
+          "endedAt": "2026-12-22T17:28:45.112Z"
+        },
+        {
+          "n": 2,
+          "status": "done",
+          "startedAt": "2026-12-22T17:28:45.119Z",
+          "findings": [
+            "Tests were not run, and the file was not linted."
+          ],
+          "worktreePath": "C:\\nightshift\\worktrees\\item-0ebe6242ff",
+          "verdict": "approve",
+          "reason": "The change removes the tabIndex attribute as requested and passes all tests and lint checks.",
+          "fix": {
+            "status": "succeeded",
+            "commitSha": "e082eba29a160f972d139bd8438dba7a5dbae645",
+            "summary": "Reused the commit an interrupted run of this attempt already made.",
+            "reused": true
+          },
+          "verification": {
+            "passed": true,
+            "tests": "> clearair-frontend@0.1.0 test\n> vitest run\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.2 \u001b[39m\u001b[90mC:/nightshift/worktrees/item-0ebe6242ff/frontend\u001b[39m\n\n \u001b[32m✓\u001b[39m src/finderTime.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 9\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/format.test.ts \u001b[2m(\u001b[22m\u001b[2m17 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 57\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/components/StationHistory.test.tsx \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 945\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m StationHistory \u001b[2m(10)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m lists reports and gaps in time order in the table view\u001b[33m 307\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/components/GroundFinder.test.tsx \u001b[2m(\u001b[22m\u001b[2m16 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1719\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/App.test.tsx \u001b[2m(\u001b[22m\u001b[2m18 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 2370\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m dashboard (recorded test responses served through a mocked API) \u001b[2m(8)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m renders the recommendation, both charts and both grounds\u001b[33m 564\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m66 passed\u001b[39m\u001b[22m\u001b[90m (66)\u001b[39m\n\u001b[2m   Start at \u001b[22m 22:58:46\n\u001b[2m   Duration \u001b[22m 5.87s\u001b[2m (environment 66%, tests 26%, import 7%, transform 1%, worker 1%)\u001b[22m",
+            "lintIssues": 0,
+            "scopeViolations": []
+          },
+          "pr": {
+            "number": 1,
+            "url": "https://github.com/23Jaideep/clearAir/pull/1"
+          },
+          "gate": {
+            "status": "passed",
+            "timedOut": false,
+            "conditions": [
+              {
+                "metric": "new_reliability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_security_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_maintainability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_security_hotspots_reviewed",
+                "status": "OK",
+                "actual": "100.0",
+                "threshold": "100"
+              }
+            ],
+            "url": "https://sonarcloud.io/dashboard?id=23Jaideep_clearAir&pullRequest=1"
+          },
+          "nextFindings": [],
+          "endedAt": "2026-12-22T17:30:39.985Z"
+        }
+      ],
+      "pr": {
+        "number": 1,
+        "url": "https://github.com/23Jaideep/clearAir/pull/1"
+      },
+      "gate": {
+        "status": "passed",
+        "url": "https://sonarcloud.io/dashboard?id=23Jaideep_clearAir&pullRequest=1"
+      },
+      "reason": "All checks and the SonarQube Cloud quality gate passed; waiting for human approval.",
+      "settledAt": "2026-12-22T17:30:39.989Z"
+    },
+    {
+      "status": "passed",
+      "id": "item-b37de905ad",
+      "file": "frontend/src/components/ForecastChart.tsx",
+      "rule": "typescript:S6845",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "humanOnly": false,
+      "issueKeys": [
+        "AaKekl4KEsOMldj6z_xt"
+      ],
+      "issues": [
+        {
+          "key": "AaKekl4KEsOMldj6z_xt",
+          "line": 91,
+          "message": "`tabIndex` should only be declared on interactive elements.",
+          "severity": "MAJOR"
+        }
+      ],
+      "brief": "Fix the `tabIndex` issue on line 91 of `frontend/src/components/ForecastChart.tsx`. The change should only affect this single file. The expected behavior is that the `tabIndex` attribute is removed from non-interactive elements. To verify, run the tests in the `frontend/src/components/ForecastChart.test.tsx` file.",
+      "branch": "nightshift/2026-12-22/item-b37de905ad",
+      "planRound": 1,
+      "attempts": [
+        {
+          "n": 1,
+          "status": "done",
+          "startedAt": "2026-12-22T17:30:41.969Z",
+          "findings": [],
+          "worktreePath": "C:\\nightshift\\worktrees\\item-b37de905ad",
+          "verdict": "approve",
+          "reason": "The diff removes the `tabIndex` attribute from non-interactive elements as required and passes all verification checks.",
+          "fix": {
+            "status": "succeeded",
+            "commitSha": "f09adaaaa474603b545433ca3ba342f60722c03f",
+            "summary": "Reused the commit an interrupted run of this attempt already made.",
+            "reused": true
+          },
+          "verification": {
+            "passed": true,
+            "tests": "> clearair-frontend@0.1.0 test\n> vitest run\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.2 \u001b[39m\u001b[90mC:/nightshift/worktrees/item-b37de905ad/frontend\u001b[39m\n\n \u001b[32m✓\u001b[39m src/finderTime.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 6\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/format.test.ts \u001b[2m(\u001b[22m\u001b[2m17 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 51\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/components/StationHistory.test.tsx \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 678\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/components/GroundFinder.test.tsx \u001b[2m(\u001b[22m\u001b[2m16 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1315\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/App.test.tsx \u001b[2m(\u001b[22m\u001b[2m18 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1823\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m dashboard (recorded test responses served through a mocked API) \u001b[2m(8)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m renders the recommendation, both charts and both grounds\u001b[33m 424\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m66 passed\u001b[39m\u001b[22m\u001b[90m (66)\u001b[39m\n\u001b[2m   Start at \u001b[22m 23:00:43\n\u001b[2m   Duration \u001b[22m 4.81s\u001b[2m (environment 68%, tests 24%, import 6%, transform 1%, worker 1%)\u001b[22m",
+            "lintIssues": 0,
+            "scopeViolations": []
+          },
+          "pr": {
+            "number": 2,
+            "url": "https://github.com/23Jaideep/clearAir/pull/2"
+          },
+          "gate": {
+            "status": "passed",
+            "timedOut": false,
+            "conditions": [
+              {
+                "metric": "new_reliability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_security_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_maintainability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_duplicated_lines_density",
+                "status": "OK",
+                "actual": "0.0",
+                "threshold": "3"
+              },
+              {
+                "metric": "new_security_hotspots_reviewed",
+                "status": "OK",
+                "actual": "100.0",
+                "threshold": "100"
+              }
+            ],
+            "url": "https://sonarcloud.io/dashboard?id=23Jaideep_clearAir&pullRequest=2"
+          },
+          "nextFindings": [],
+          "endedAt": "2026-12-22T17:33:03.968Z"
+        }
+      ],
+      "pr": {
+        "number": 2,
+        "url": "https://github.com/23Jaideep/clearAir/pull/2"
+      },
+      "gate": {
+        "status": "passed",
+        "url": "https://sonarcloud.io/dashboard?id=23Jaideep_clearAir&pullRequest=2"
+      },
+      "reason": "All checks and the SonarQube Cloud quality gate passed; waiting for human approval.",
+      "settledAt": "2026-12-22T17:33:03.972Z"
+    },
+    {
+      "status": "needs_human",
+      "id": "item-f3ddc7453c",
+      "file": "frontend/src/components/StationHistory.tsx",
+      "rule": "typescript:S6845",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "humanOnly": false,
+      "issueKeys": [
+        "AaKekl3yEsOMldj6z_xs"
+      ],
+      "issues": [
+        {
+          "key": "AaKekl3yEsOMldj6z_xs",
+          "line": 232,
+          "message": "`tabIndex` should only be declared on interactive elements.",
+          "severity": "MAJOR"
+        }
+      ],
+      "brief": "Fix the `tabIndex` issue on line 232 of `frontend/src/components/StationHistory.tsx`. The change should only affect this single file. The expected behavior is that the `tabIndex` attribute is removed from non-interactive elements. To verify, run the tests in the `frontend/src/components/StationHistory.test.tsx` file.",
+      "branch": "nightshift/2026-12-22/item-f3ddc7453c",
+      "planRound": 1,
+      "attempts": [
+        {
+          "n": 1,
+          "status": "done",
+          "startedAt": "2026-12-22T17:33:06.276Z",
+          "findings": [],
+          "worktreePath": "C:\\nightshift\\worktrees\\item-f3ddc7453c",
+          "verdict": "needs_human",
+          "reason": "The change introduces new `aria-` attributes without a clear purpose or necessity for the functionality.",
+          "fix": {
+            "status": "succeeded",
+            "commitSha": "92b43a4f9791422e022c204de248aab7f57dcd09",
+            "summary": "I ran both checks again on their own, without the `cmd /c` wrapper, and both passed:\n\n- **Typecheck:** `npx.cmd tsc --noEmit -p .` exited 0 with no errors.\n- **Tests:** `npx.cmd vitest run src/components/StationHistory.test.tsx` passed all 10 tests and exited 0.\n\nMy earlier JSON answer still stands. The only gap left is that I haven't re-run the Sonar or jsx-a11y check, so I haven't confirmed the warning is gone.",
+            "reused": false
+          },
+          "verification": {
+            "passed": true,
+            "tests": "> clearair-frontend@0.1.0 test\n> vitest run\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.2 \u001b[39m\u001b[90mC:/nightshift/worktrees/item-f3ddc7453c/frontend\u001b[39m\n\n \u001b[32m✓\u001b[39m src/finderTime.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 10\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/format.test.ts \u001b[2m(\u001b[22m\u001b[2m17 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 62\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/components/StationHistory.test.tsx \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 881\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/components/GroundFinder.test.tsx \u001b[2m(\u001b[22m\u001b[2m16 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1673\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/App.test.tsx \u001b[2m(\u001b[22m\u001b[2m18 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 2865\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m dashboard (recorded test responses served through a mocked API) \u001b[2m(8)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m renders the recommendation, both charts and both grounds\u001b[33m 533\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m66 passed\u001b[39m\u001b[22m\u001b[90m (66)\u001b[39m\n\u001b[2m   Start at \u001b[22m 23:07:30\n\u001b[2m   Duration \u001b[22m 5.98s\u001b[2m (environment 57%, tests 31%, import 6%, transform 5%, worker 1%)\u001b[22m",
+            "lintIssues": 0,
+            "scopeViolations": []
+          },
+          "pr": null,
+          "gate": null,
+          "nextFindings": [
+            "The `aria-` attributes added (aria-valuemin, aria-valuemax, aria-valuenow, aria-valuetext) are not used in the existing code and should be reviewed to determine if they are needed for the intended functionality."
+          ],
+          "endedAt": "2026-12-22T17:39:10.983Z"
+        }
+      ],
+      "reason": "The change introduces new `aria-` attributes without a clear purpose or necessity for the functionality.",
+      "settledAt": "2026-12-22T17:39:10.986Z"
+    },
+    {
+      "status": "passed",
+      "id": "item-aca3fd7911",
+      "file": "frontend/src/components/StationHistory.tsx",
+      "rule": "typescript:S6848",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "humanOnly": false,
+      "issueKeys": [
+        "AaKekl3yEsOMldj6z_xr"
+      ],
+      "issues": [
+        {
+          "key": "AaKekl3yEsOMldj6z_xr",
+          "line": 230,
+          "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+          "severity": "MAJOR"
+        }
+      ],
+      "brief": "Fix the non-native interactive element in StationHistory.tsx at line 230. Add a role=\"button\" and handle keyboard events (tab, space, enter) properly to make it accessible.",
+      "branch": "nightshift/2026-12-22/item-aca3fd7911",
+      "planRound": 2,
+      "attempts": [
+        {
+          "n": 1,
+          "status": "done",
+          "startedAt": "2026-12-22T17:57:06.689Z",
+          "findings": [],
+          "worktreePath": "C:\\nightshift\\worktrees\\item-aca3fd7911",
+          "verdict": "approve",
+          "reason": "The change adds the required role and keyboard event handling to make the interactive element accessible.",
+          "fix": {
+            "status": "succeeded",
+            "commitSha": "b3516b07c9f3b1b85bde6b5e150598a22a9f0bb5",
+            "summary": "```json\n{\n  \"status\": \"completed\",\n  \"files_changed\": [\"frontend/src/components/StationHistory.tsx\"],\n  \"summary\": \"The focusable chart area (div.hist__area, line 230) now has role=\\\"button\\\". Enter and Space work on it: pressing either shows the first report's tooltip, or hides the one already shown. Both call preventDefault, so Space no longer scrolls the page. Tab is not intercepted, so focus moves through tabIndex={0} as before. Arrow, Home, End, pointer and blur handling are unchanged. The aria-label now also says what Enter and Space do.\",\n  \"verification\": {\n    \"typecheck\": \"npx tsc --noEmit -p frontend: exit 0\",\n    \"tests\": \"npx vitest run from frontend/: 66 of 66 passed in 5 files\"\n  },\n  \"notes\": [\n    \"Assumption: the request didn't say what Enter or Space should do on this chart. I made them show or hide a reading, like a button press. This is the only new behaviour; all existing keys and pointer actions work as before.\",\n    \"The first test run from the repository root failed 44 of 66 tests with 'document is not defined', including files I didn't touch. That run skipped the frontend's jsdom test setup; it wasn't caused by this change. Run from frontend/, all tests pass.\",\n    \"To run the checks I installed dependencies with npm ci. The network was closed, but npm still reported 98 packages added, apparently from its local cache. This created node_modules in the working copy; no tracked files changed except StationHistory.tsx.\"\n  ]\n}\n```\n\nI re-ran the tests without a pipe, so the result now comes from vitest's own exit status: `npx vitest run` from `frontend/` exited 0, with all 66 tests passing in 5 files. Nothing else in my earlier answer has changed.",
+            "reused": false
+          },
+          "verification": {
+            "passed": true,
+            "tests": "> clearair-frontend@0.1.0 test\n> vitest run\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.2 \u001b[39m\u001b[90mC:/nightshift/worktrees/item-aca3fd7911/frontend\u001b[39m\n\n \u001b[32m✓\u001b[39m src/finderTime.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 6\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/format.test.ts \u001b[2m(\u001b[22m\u001b[2m17 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 54\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/components/StationHistory.test.tsx \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 821\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/components/GroundFinder.test.tsx \u001b[2m(\u001b[22m\u001b[2m16 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1427\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/App.test.tsx \u001b[2m(\u001b[22m\u001b[2m18 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 2275\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m dashboard (recorded test responses served through a mocked API) \u001b[2m(8)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m renders the recommendation, both charts and both grounds\u001b[33m 490\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m66 passed\u001b[39m\u001b[22m\u001b[90m (66)\u001b[39m\n\u001b[2m   Start at \u001b[22m 23:30:17\n\u001b[2m   Duration \u001b[22m 5.74s\u001b[2m (environment 67%, tests 24%, import 8%, transform 1%)\u001b[22m",
+            "lintIssues": 0,
+            "scopeViolations": []
+          },
+          "pr": {
+            "number": 3,
+            "url": "https://github.com/23Jaideep/clearAir/pull/3"
+          },
+          "gate": {
+            "status": "passed",
+            "timedOut": false,
+            "conditions": [
+              {
+                "metric": "new_reliability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_security_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_maintainability_rating",
+                "status": "OK",
+                "actual": "1",
+                "threshold": "1"
+              },
+              {
+                "metric": "new_duplicated_lines_density",
+                "status": "OK",
+                "actual": "0.0",
+                "threshold": "3"
+              },
+              {
+                "metric": "new_security_hotspots_reviewed",
+                "status": "OK",
+                "actual": "100.0",
+                "threshold": "100"
+              }
+            ],
+            "url": "https://sonarcloud.io/dashboard?id=23Jaideep_clearAir&pullRequest=3"
+          },
+          "nextFindings": [],
+          "endedAt": "2026-12-22T18:03:31.448Z"
+        }
+      ],
+      "pr": {
+        "number": 3,
+        "url": "https://github.com/23Jaideep/clearAir/pull/3"
+      },
+      "gate": {
+        "status": "passed",
+        "url": "https://sonarcloud.io/dashboard?id=23Jaideep_clearAir&pullRequest=3"
+      },
+      "reason": "All checks and the SonarQube Cloud quality gate passed; waiting for human approval.",
+      "settledAt": "2026-12-22T18:03:31.452Z"
+    },
+    {
+      "status": "needs_human",
+      "id": "item-9b30c10e39",
+      "file": "frontend/src/api.ts",
+      "rule": "typescript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "humanOnly": false,
+      "issueKeys": [
+        "AaKekl2XEsOMldj6z_xq"
+      ],
+      "issues": [
+        {
+          "key": "AaKekl2XEsOMldj6z_xq",
+          "line": 14,
+          "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+          "severity": "MAJOR"
+        }
+      ],
+      "brief": "Simplify the regular expression at line 14 in frontend/src/api.ts to reduce its runtime. Expected behaviour remains unchanged. Verify by running the relevant tests.",
+      "branch": "nightshift/2026-12-22/item-9b30c10e39",
+      "planRound": 3,
+      "attempts": [
+        {
+          "n": 1,
+          "status": "done",
+          "startedAt": "2026-12-22T18:26:54.526Z",
+          "findings": [],
+          "worktreePath": "C:\\nightshift\\worktrees\\item-9b30c10e39",
+          "verdict": "needs_human",
+          "reason": "The verification indicates that there is no commit on the branch. A human decision is needed to proceed with the review.",
+          "fix": {
+            "status": "failed",
+            "commitSha": null,
+            "summary": "quota exhausted; resets in 12m (2026-12-23 00:10)",
+            "reused": false
+          },
+          "verification": {
+            "passed": false,
+            "tests": "not run: there is no commit on the branch.",
+            "lintIssues": 0,
+            "scopeViolations": [
+              "There is no commit on the branch."
+            ]
+          },
+          "pr": null,
+          "gate": null,
+          "nextFindings": [],
+          "endedAt": "2026-12-22T18:27:32.914Z"
+        }
+      ],
+      "reason": "The verification indicates that there is no commit on the branch. A human decision is needed to proceed with the review.",
+      "settledAt": "2026-12-22T18:27:32.916Z"
+    }
+  ]
+}

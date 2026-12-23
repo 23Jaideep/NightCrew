@@ -1,0 +1,18 @@
+```json
+{
+  "status": "partial",
+  "files_changed": ["frontend/src/components/ComparisonChart.tsx"],
+  "summary": "I removed `tabIndex={-1}` from the `role=\"listitem\"` row div on line 55 of ComparisonChart.tsx. It was the only change. The tests were not run.",
+  "verification": {
+    "tests_run": false,
+    "details": [
+      "frontend/src/components/ComparisonChart.test.tsx does not exist, so there were no tests to run.",
+      "frontend/node_modules is missing. The sandbox closed the network for `npm ci` and nobody could be asked to allow it in this run. It also failed with a PowerShell 'AuthorizationManager check failed' error. So I could not run `vitest run` or `tsc --noEmit` either."
+    ]
+  },
+  "assumptions": [
+    "I kept the row's `onFocus` and `onBlur` handlers. They still fire when a focusable element inside the row gets focus, because React focus events bubble.",
+    "Without `tabIndex`, clicking a row no longer moves focus to it. The highlight on hover still works through the pointer enter and leave handlers."
+  ]
+}
+```

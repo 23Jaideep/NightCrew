@@ -1,0 +1,6 @@
+I ran both checks again on their own, without the `cmd /c` wrapper, and both passed:
+
+- **Typecheck:** `npx.cmd tsc --noEmit -p .` exited 0 with no errors.
+- **Tests:** `npx.cmd vitest run src/components/StationHistory.test.tsx` passed all 10 tests and exited 0.
+
+My earlier JSON answer still stands. The only gap left is that I haven't re-run the Sonar or jsx-a11y check, so I haven't confirmed the warning is gone.

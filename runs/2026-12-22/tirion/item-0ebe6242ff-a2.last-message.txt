@@ -1,0 +1,15 @@
+```json
+{
+  "status": "completed",
+  "file_changed": "frontend/src/components/ComparisonChart.tsx",
+  "change": "Line 55: tabIndex={0} changed to tabIndex={-1} on the range-row listitem div.",
+  "verification": {
+    "command": "npm.cmd test -- --run (in frontend/)",
+    "result": "5 test files passed, 66 of 66 tests passed, 0 failed"
+  },
+  "committed": false,
+  "notes": "Left uncommitted as instructed. Ran npm.cmd because the plain npm shim is blocked by PowerShell execution policy. No typecheck was run separately; the test suite covers the component."
+}
+```
+
+The earlier answer stands. I re-ran the test suite on its own with no pipe, and it passed: exit code 0, 66 of 66 tests passed across 5 files, 0 failed. The change on line 55 of `frontend/src/components/ComparisonChart.tsx` is still `tabIndex={-1}`, and it is uncommitted, as the task required.

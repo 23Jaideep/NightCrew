@@ -1,0 +1,18 @@
+```json
+{
+  "status": "completed",
+  "files_changed": ["frontend/src/components/StationHistory.tsx"],
+  "summary": "The focusable chart area (div.hist__area, line 230) now has role=\"button\". Enter and Space work on it: pressing either shows the first report's tooltip, or hides the one already shown. Both call preventDefault, so Space no longer scrolls the page. Tab is not intercepted, so focus moves through tabIndex={0} as before. Arrow, Home, End, pointer and blur handling are unchanged. The aria-label now also says what Enter and Space do.",
+  "verification": {
+    "typecheck": "npx tsc --noEmit -p frontend: exit 0",
+    "tests": "npx vitest run from frontend/: 66 of 66 passed in 5 files"
+  },
+  "notes": [
+    "Assumption: the request didn't say what Enter or Space should do on this chart. I made them show or hide a reading, like a button press. This is the only new behaviour; all existing keys and pointer actions work as before.",
+    "The first test run from the repository root failed 44 of 66 tests with 'document is not defined', including files I didn't touch. That run skipped the frontend's jsdom test setup; it wasn't caused by this change. Run from frontend/, all tests pass.",
+    "To run the checks I installed dependencies with npm ci. The network was closed, but npm still reported 98 packages added, apparently from its local cache. This created node_modules in the working copy; no tracked files changed except StationHistory.tsx."
+  ]
+}
+```
+
+I re-ran the tests without a pipe, so the result now comes from vitest's own exit status: `npx vitest run` from `frontend/` exited 0, with all 66 tests passing in 5 files. Nothing else in my earlier answer has changed.

@@ -1,0 +1,21 @@
+Changed line 91 of `frontend/src/components/ForecastChart.tsx` from `tabIndex={0}` to `tabIndex={-1}`. Nothing else was edited.
+
+Checks:
+- `vitest run`: 66 of 66 tests passed across 5 files.
+- `tsc --noEmit`: exit 0.
+- There are no tests specifically for `ForecastChart`, so the suite passing is general coverage, not a targeted check of this component.
+
+Assumptions and notes:
+- `npm ci` ran in `frontend/` to install dependencies, since `node_modules` was missing. This added no tracked changes.
+- Under `tabIndex={-1}` the column bars are no longer reachable by Tab. They can still receive focus by click, and the `onFocus` handler still fires in that case. This follows your request for a non-interactive value, but it is a behaviour change for keyboard users, and I did not verify it in a browser.
+- Nothing was committed, pushed, or branched.
+
+```json
+{"file":"frontend/src/components/ForecastChart.tsx","line":91,"change":"tabIndex 0 -> -1","tests":{"vitest":"66/66 passed","tsc":"pass"},"committed":false}
+```
+
+Both checks passed when run on their own, with no pipe, after the last change:
+- `npx.cmd vitest run`: exit 0, 66 of 66 tests passed across 5 files.
+- `npx.cmd tsc --noEmit`: exit 0, no output.
+
+The earlier answer stands. Nothing has changed since it was given.
