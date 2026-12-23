@@ -15,6 +15,17 @@ the PRs waiting for approval, failures, items needing a human decision and the e
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · who builds what: [docs/WORK_SPLIT.md](docs/WORK_SPLIT.md) · real integrations: [docs/YASH.md](docs/YASH.md).
 
+## AI tools used
+
+| Tool | Used for |
+| --- | --- |
+| **Tirion** (Sonar) | Built this project, and runs headless overnight as the worker that writes each fix. |
+| **Omega** (Future AGI), `@future-agi/omega-*` 1.9.0 | Agent framework: Scout and Gatekeeper agents, workflows, checkpoints, tool journal, memory. |
+| **Ollama** with `qwen2.5-coder:7b` | Local, free model behind Scout and Gatekeeper on the real runs (`OMEGA_MODEL=ollama:qwen2.5-coder:7b`). |
+| Omega's `offline` scripted model | Keyless stand-in for tests, the crash demo and one of the two 6-hour runs. |
+
+No other AI tools were used.
+
 ## Setup
 
 Requirements: **Node.js 22.18 or later** (the Omega 1.9.0 packages require it) and git.
